@@ -1,0 +1,1663 @@
+/* ==========================================================================
+   ZIAG STYLE SYSTEM – DUAL DEMOGRAPHIC IDENTITY (STABILITÄT VS. BRAT)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties & Base Variables
+   -------------------------------------------------------------------------- */
+:root {
+    /* Fonts */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Transition */
+    --transition-speed: 0.5s;
+    --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-all: all var(--transition-speed) var(--transition-easing);
+    
+    /* Layout & Shadow Tokens */
+    --box-shadow-premium: 0 20px 40px -15px rgba(15, 23, 42, 0.06), 
+                           0 0 0 1px rgba(15, 23, 42, 0.04);
+    --box-shadow-hover: 0 30px 60px -20px rgba(15, 23, 42, 0.12), 
+                         0 0 0 1px rgba(15, 23, 42, 0.06);
+    --blur-glass: 12px;
+}
+
+/* --- PERSPECTIVE 1: STABILITÄT & ZUKUNFT (Default Light Mode) --- */
+.perspective-stability {
+    /* Color Palette */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-accent-trans: rgba(241, 245, 249, 0.6);
+    
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(15, 23, 42, 0.06);
+    
+    --text-primary: #0f172a;      /* Slate 900 */
+    --text-secondary: #475569;    /* Slate 600 */
+    --text-muted: #64748b;        /* Slate 500 */
+    
+    --accent-color: #0d9488;      /* Teal 600 */
+    --accent-hover: #0f766e;      /* Teal 700 */
+    --accent-glow: rgba(13, 148, 136, 0.15);
+    --accent-neon: #10b981;      /* Emerald 500 */
+    
+    --lobby-color: #ef4444;       /* Red 500 */
+    --reality-color: #10b981;     /* Emerald 500 */
+    
+    --gradient-text: linear-gradient(135deg, #0f172a 30%, #0d9488 100%);
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    
+    /* Typography */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-btn: 'Inter', sans-serif;
+    
+    /* Geometry */
+    --border-radius-lg: 20px;
+    --border-radius-md: 12px;
+    --border-radius-sm: 8px;
+    --border-btn: 9999px;
+    --border-style: solid;
+    --border-width: 1px;
+    
+    /* Dynamic BG Glows */
+    --glow-color-1: rgba(13, 148, 136, 0.15);
+    --glow-color-2: rgba(59, 130, 246, 0.1);
+}
+
+/* --- PERSPECTIVE 2: GERECHTIGKEIT & ACTION (U35 Dark Mode) --- */
+.perspective-u35 {
+    /* Color Palette */
+    --bg-primary: #050505;
+    --bg-secondary: #0c0c0c;
+    --bg-accent-trans: rgba(22, 22, 22, 0.6);
+    
+    --card-bg: rgba(12, 12, 12, 0.85);
+    --card-border: rgba(132, 204, 22, 0.25);
+    
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;    /* Neutral 400 */
+    --text-muted: #737373;        /* Neutral 500 */
+    
+    --accent-color: #84cc16;      /* Brat Lime Green */
+    --accent-hover: #a3e635;      /* Brat Light Green */
+    --accent-glow: rgba(132, 204, 22, 0.35);
+    --accent-neon: #f97316;      /* Neon Orange */
+    
+    --lobby-color: #ff3333;
+    --reality-color: #84cc16;
+    
+    --gradient-text: linear-gradient(135deg, #ffffff 40%, #84cc16 100%);
+    --gradient-hero: linear-gradient(135deg, #050505 0%, #162c00 100%);
+    
+    /* Typography */
+    --font-heading: 'Syne', sans-serif;
+    --font-btn: 'Syne', sans-serif;
+    
+    /* Geometry */
+    --border-radius-lg: 4px;      /* Ultra-sharp streetwear geometry */
+    --border-radius-md: 2px;
+    --border-radius-sm: 0px;
+    --border-btn: 4px;
+    --border-style: solid;
+    --border-width: 2px;          /* Thicker borders for retro UI contrast */
+    
+    /* Dynamic BG Glows */
+    --glow-color-1: rgba(132, 204, 22, 0.15);
+    --glow-color-2: rgba(249, 115, 22, 0.15);
+    
+    /* Shadows */
+    --box-shadow-premium: 4px 4px 0px 0px rgba(132, 204, 22, 0.15);
+    --box-shadow-hover: 8px 8px 0px 0px rgba(132, 204, 22, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Styles
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-primary);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color var(--transition-speed) var(--transition-easing);
+}
+
+body {
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* Dynamic Morphing Text Setup */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    transition: var(--transition-all);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+p, span, li, a, label, input, button {
+    transition: color var(--transition-speed) var(--transition-easing), 
+                background-color var(--transition-speed) var(--transition-easing), 
+                border-radius var(--transition-speed) var(--transition-easing), 
+                border-color var(--transition-speed) var(--transition-easing), 
+                transform 0.2s ease;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-center { text-align: center; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2.5rem; }
+.pt-3 { padding-top: 1.5rem; }
+.border-top { border-top: var(--border-width) var(--border-style) var(--card-border); }
+.hidden { display: none !important; }
+.text-muted { color: var(--text-muted); }
+.mb-3 { margin-bottom: 1.5rem; }
+
+/* Grids */
+.grid {
+    display: grid;
+    gap: 24px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* Gradient Text Utility */
+.text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   3. Animated Background Glow Elements
+   -------------------------------------------------------------------------- */
+.glow-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow-1, .glow-2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.6;
+    mix-blend-mode: screen;
+    animation: floatGlow 15s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+    width: 600px;
+    height: 600px;
+    background-color: var(--glow-color-1);
+    top: -200px;
+    left: -100px;
+}
+
+.glow-2 {
+    width: 500px;
+    height: 500px;
+    background-color: var(--glow-color-2);
+    bottom: -150px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes floatGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(80px, 50px) scale(1.1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & Badges
+   -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-btn);
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: var(--border-btn);
+    cursor: pointer;
+    font-size: 0.95rem;
+    border: var(--border-width) var(--border-style) transparent;
+    transition: var(--transition-all);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+}
+.perspective-stability .btn-primary {
+    color: #ffffff !important;
+}
+.perspective-u35 .btn-primary {
+    color: #050505 !important;
+    text-transform: uppercase;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 16px 36px;
+    font-size: 1.1rem;
+}
+
+/* Badges */
+.campaign-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-accent-trans);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    padding: 6px 14px;
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 20px;
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-neon);
+    margin-right: 8px;
+    box-shadow: 0 0 10px var(--accent-color);
+    animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.badge-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Glassmorphism Card System
+   -------------------------------------------------------------------------- */
+.glass-card {
+    background-color: var(--card-bg);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow: var(--box-shadow-premium);
+    transition: var(--transition-all);
+}
+
+.glass-card:hover {
+    box-shadow: var(--box-shadow-hover);
+}
+
+/* --------------------------------------------------------------------------
+   6. Main Header Styling
+   -------------------------------------------------------------------------- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 18px 0;
+    transition: var(--transition-all);
+}
+
+.perspective-u35 .main-header {
+    background-color: rgba(5, 5, 5, 0.85);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.logo-accent {
+    color: var(--accent-color);
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Perspective Toggle */
+.perspective-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.toggle-label-stability {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.toggle-label-brat {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.perspective-switch-btn {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    background-color: var(--bg-accent-trans);
+    border: 2px solid var(--text-muted);
+    border-radius: 9999px;
+    cursor: pointer;
+}
+
+.perspective-u35 .perspective-switch-btn {
+    border-color: var(--accent-color);
+}
+
+.switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    transition: var(--transition-all);
+}
+
+.perspective-u35 .switch-knob {
+    left: 26px;
+    background-color: var(--accent-color);
+}
+
+/* Adjust visibility based on active perspective style */
+.perspective-stability .toggle-label-stability {
+    opacity: 1;
+    color: var(--accent-color);
+}
+.perspective-stability .toggle-label-brat {
+    opacity: 0.5;
+    color: var(--text-muted);
+}
+
+.perspective-u35 .toggle-label-stability {
+    opacity: 0.5;
+    color: var(--text-muted);
+}
+.perspective-u35 .toggle-label-brat {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+@media (max-width: 992px) {
+    .nav-menu {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero Section Styling
+   -------------------------------------------------------------------------- */
+.hero-section {
+    padding: 80px 0;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+}
+
+@media (max-width: 992px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.title-line-1, .title-line-2 {
+    display: block;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    max-width: 580px;
+}
+
+@media (max-width: 992px) {
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+/* Hero Stats Card & ChartJS Wrapper */
+.hero-stats-card {
+    border-radius: var(--border-radius-lg);
+    background-color: var(--card-bg);
+}
+
+.hero-stats-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.card-subtitle {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.chart-container {
+    position: relative;
+    height: 240px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    border-top: var(--border-width) var(--border-style) var(--card-border);
+    padding-top: 16px;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-family: var(--font-heading);
+}
+
+.summary-lbl {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Problem & Theory Sections
+   -------------------------------------------------------------------------- */
+.problem-section {
+    padding: 100px 0;
+    background-color: var(--bg-secondary);
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.problem-card {
+    text-align: left;
+}
+
+.icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-accent-trans);
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border: var(--border-width) var(--border-style) var(--card-border);
+}
+
+.problem-card h3 {
+    margin-bottom: 12px;
+}
+
+.problem-card p {
+    color: var(--text-secondary);
+}
+
+.theory-box {
+    margin-top: 40px;
+    padding: 30px;
+}
+
+.theory-box h4 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.theory-box h5 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   8b. Budget & Sonderfonds Section (NEW)
+   -------------------------------------------------------------------------- */
+.budget-section {
+    padding: 100px 0;
+}
+
+.budget-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .budget-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.budget-chart-card {
+    text-align: left;
+}
+
+.budget-chart-card h4 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.budget-canvas-container {
+    position: relative;
+    height: 310px;
+    width: 100%;
+}
+
+.budget-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.budget-detail-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.detail-color-tag {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-top: 6px;
+}
+
+.tag-infra { background-color: #0d9488; } /* Teal */
+.tag-climate { background-color: #10b981; } /* Emerald */
+.tag-edu { background-color: #06b6d4; } /* Cyan */
+.tag-relief { background-color: #f59e0b; } /* Yellow/Orange */
+
+.budget-detail-item h4 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.budget-detail-item p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Timeline ROADMAP Styles */
+.timeline-container {
+    margin-top: 60px;
+    border-top: var(--border-width) var(--border-style) var(--card-border);
+    padding-top: 40px;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    margin-top: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background-color: var(--card-border);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .timeline {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .timeline::before {
+        display: none;
+    }
+}
+
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    border: 3px solid var(--card-border);
+    color: var(--text-secondary);
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: var(--box-shadow-premium);
+    transition: var(--transition-all);
+}
+
+.timeline-step.active .step-circle {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.timeline-step .step-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.timeline-step .step-content h5 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.timeline-step .step-content p {
+    font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Calculator Section Styling
+   -------------------------------------------------------------------------- */
+.calculator-section {
+    padding: 100px 0;
+    background-color: var(--bg-secondary);
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 40px;
+}
+
+@media (max-width: 992px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.calculator-input-card {
+    text-align: left;
+}
+
+.calculator-input-card h3 {
+    margin-bottom: 24px;
+}
+
+.input-group {
+    margin-bottom: 28px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.range-value-display {
+    float: right;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+}
+
+/* Style Sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--bg-primary);
+    outline: none;
+    margin: 15px 0;
+}
+
+/* Track */
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    cursor: pointer;
+    background: var(--bg-accent-trans);
+    border-radius: 9999px;
+    border: 1px solid var(--card-border);
+}
+
+/* Thumb */
+input[type="range"]::-webkit-slider-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border: 2px solid var(--bg-secondary);
+    transition: transform 0.1s ease;
+}
+
+.perspective-u35 input[type="range"]::-webkit-slider-thumb {
+    border-radius: 0px;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+.range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.manual-input-wrapper {
+    margin-top: 8px;
+    text-align: right;
+}
+
+.manual-input-wrapper input {
+    background-color: var(--bg-primary);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    text-align: right;
+    font-family: var(--font-primary);
+    outline: none;
+}
+
+.manual-input-wrapper input:focus {
+    border-color: var(--accent-color);
+}
+
+.checkbox-grid {
+    align-items: center;
+    border-top: var(--border-width) var(--border-style) var(--card-border);
+    padding-top: 20px;
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--accent-color);
+}
+
+.number-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.number-wrapper input {
+    background-color: var(--bg-primary);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+    padding: 10px 14px;
+    outline: none;
+}
+
+.number-wrapper input:focus {
+    border-color: var(--accent-color);
+}
+
+/* Results Card */
+.calculator-results-card {
+    background-color: var(--bg-primary);
+    border-color: var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.results-view {
+    text-align: center;
+}
+
+.exempt-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--reality-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    border: 2px solid var(--reality-color);
+}
+
+.results-view h4 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.exempt-explanation {
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.freibetrag-breakdown {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    text-align: left;
+    border: var(--border-width) var(--border-style) var(--card-border);
+}
+
+.freibetrag-breakdown h5 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.freibetrag-list {
+    list-style: none;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.freibetrag-list li {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Taxed Results View */
+.tax-badge {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--lobby-color);
+    color: var(--lobby-color);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: inline-block;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.perspective-u35 .tax-badge {
+    background-color: rgba(249, 115, 22, 0.1);
+    border: 2px solid var(--accent-neon);
+    color: var(--accent-neon);
+}
+
+.tax-value-wrapper {
+    margin: 20px 0;
+}
+
+.tax-value {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    font-family: var(--font-heading);
+}
+
+.tax-val-unit {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.progress-bar-container {
+    margin: 24px 0;
+}
+
+.progress-label {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.progress-bar-track {
+    height: 8px;
+    background-color: var(--bg-secondary);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--accent-color);
+    border-radius: 9999px;
+    transition: width 0.3s ease;
+}
+
+.capping-alert {
+    background-color: rgba(245, 158, 11, 0.15);
+    border: 1px solid #f59e0b;
+    color: #d97706;
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+/* Impact Equivalence Grid */
+.impact-conversions h5 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.impact-item {
+    background-color: var(--bg-secondary);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.impact-icon {
+    font-size: 1.8rem;
+}
+
+.impact-num {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+}
+
+.impact-txt {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   10. Bundestag Law Explorer Section
+   -------------------------------------------------------------------------- */
+.law-section {
+    padding: 100px 0;
+}
+
+.law-explorer-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .law-explorer-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.law-document {
+    padding: 40px;
+    text-align: left;
+    max-height: 800px;
+    overflow-y: auto;
+}
+
+.document-header {
+    border-bottom: 2px solid var(--text-primary);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.doc-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.document-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Bundestag Watermark Styling */
+.perspective-stability .law-document {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" opacity="0.015" viewBox="0 0 100 100"><path fill="%230f172a" d="M50 0L57 32H90L63 51L73 83L50 63L27 83L37 51L10 32H43Z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Accordion Styles */
+.law-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.accordion-item {
+    border-bottom: var(--border-width) var(--border-style) var(--card-border);
+    padding-bottom: 12px;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    outline: none;
+}
+
+.sec-number {
+    color: var(--accent-color);
+    margin-right: 12px;
+    font-weight: 800;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding-left: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.accordion-content h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 16px 0 6px 0;
+    color: var(--text-primary);
+}
+
+.accordion-content p {
+    margin-bottom: 12px;
+}
+
+.accordion-content ol, .accordion-content ul {
+    padding-left: 20px;
+    margin-bottom: 12px;
+}
+
+.accordion-content li {
+    margin-bottom: 6px;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 1200px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow-y: auto;
+}
+
+.accordion-item.active .accordion-trigger {
+    color: var(--accent-color);
+}
+
+/* Commentary Pane Styles */
+.law-commentary-pane {
+    position: sticky;
+    top: 140px;
+    padding: 32px;
+    border-left: 4px solid var(--accent-color);
+    text-align: left;
+}
+
+.pane-header {
+    border-bottom: var(--border-width) var(--border-style) var(--card-border);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.pane-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.pane-header h4 {
+    font-size: 1.3rem;
+}
+
+.bubble-section {
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    margin-bottom: 20px;
+    border: var(--border-width) var(--border-style) var(--card-border);
+}
+
+.bubble-section h5 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.bubble-section p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. Lobby Myth Buster Section (Carousel)
+   -------------------------------------------------------------------------- */
+.myths-section {
+    padding: 100px 0;
+    background-color: var(--bg-secondary);
+}
+
+.myths-carousel-container {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.myths-track-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+.myths-carousel-track {
+    display: flex;
+    width: 300%;
+    transition: transform var(--transition-speed) var(--transition-easing);
+}
+
+.myth-card {
+    width: 33.333%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 40px;
+    text-align: left;
+}
+
+.myth-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.myth-header {
+    margin-bottom: 28px;
+}
+
+.myth-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--lobby-color);
+    text-transform: uppercase;
+}
+
+.myth-header h4 {
+    font-size: 1.6rem;
+    margin-top: 4px;
+}
+
+.myth-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .myth-comparison {
+        grid-template-columns: 1fr;
+    }
+}
+
+.comp-box {
+    padding: 24px;
+    border-radius: var(--border-radius-md);
+    border: var(--border-width) var(--border-style) transparent;
+}
+
+.comp-box h5 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.lobby-argument {
+    background-color: rgba(239, 68, 68, 0.04);
+    border-color: rgba(239, 68, 68, 0.15);
+    border-left: 4px solid var(--lobby-color);
+}
+
+.lobby-argument h5 {
+    color: var(--lobby-color);
+}
+
+.reality-fact {
+    background-color: rgba(16, 185, 129, 0.04);
+    border-color: rgba(16, 185, 129, 0.15);
+    border-left: 4px solid var(--reality-color);
+}
+
+.perspective-u35 .reality-fact {
+    background-color: rgba(132, 204, 22, 0.04);
+    border-color: rgba(132, 204, 22, 0.25);
+    border-left: 4px solid var(--reality-color);
+}
+
+.reality-fact h5 {
+    color: var(--reality-color);
+}
+
+.comp-box p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Navigation controls */
+.carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.carousel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-all);
+}
+
+.perspective-u35 .carousel-btn {
+    border-radius: 0px;
+}
+
+.carousel-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-primary);
+    border-color: var(--accent-color);
+}
+
+.carousel-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--card-border);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.perspective-u35 .indicator {
+    border-radius: 0px;
+}
+
+.indicator.active {
+    width: 24px;
+    background-color: var(--accent-color);
+}
+
+/* --------------------------------------------------------------------------
+   12. CTA / Petition Section Styling
+   -------------------------------------------------------------------------- */
+.petition-section {
+    padding: 100px 0;
+}
+
+.cta-card {
+    max-width: 900px;
+    margin: 0 auto;
+    border-color: var(--accent-color);
+}
+
+.cta-card h2 {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+}
+
+.cta-description {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 36px auto;
+}
+
+.cta-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 2.2fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cta-form input {
+    background-color: var(--bg-primary);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    font-family: var(--font-primary);
+    outline: none;
+    width: 100%;
+}
+
+.cta-form input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.form-feedback {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: var(--border-radius-md);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--reality-color);
+    border: var(--border-width) var(--border-style) var(--reality-color);
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. Footer Styling
+   -------------------------------------------------------------------------- */
+.main-footer {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 80px 0 30px 0;
+    transition: var(--transition-all);
+}
+
+.main-footer h3, .main-footer h4 {
+    color: var(--bg-primary);
+}
+
+.perspective-u35 .main-footer {
+    border-top: 4px solid var(--accent-color);
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.footer-brand h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    color: var(--bg-primary);
+    opacity: 0.7;
+    max-width: 380px;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.footer-links h4 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: var(--bg-primary);
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}

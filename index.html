@@ -20,6 +20,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     
+    <!-- Chart.js & GSAP via CDN (Premium Animations & Visuals) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -41,6 +45,7 @@
             <nav class="nav-menu" aria-label="Hauptnavigation">
                 <ul>
                     <li><a href="#problem" class="nav-link">Hintergrund</a></li>
+                    <li><a href="#budget" class="nav-link">Zukunftsfonds</a></li>
                     <li><a href="#calculator" class="nav-link">Rechner</a></li>
                     <li><a href="#law" class="nav-link">Gesetz</a></li>
                     <li><a href="#myths" class="nav-link">Faktencheck</a></li>
@@ -89,36 +94,27 @@
                 </div>
                 
                 <div class="hero-visual">
-                    <!-- Glassmorphism Stats Card -->
+                    <!-- Glassmorphism Stats Card with ChartJS Integration -->
                     <div class="glass-card hero-stats-card">
                         <div class="card-header">
                             <span class="card-subtitle">Vermögensverteilung in Deutschland</span>
                             <h3>Die Vermögens-Asymmetrie</h3>
                         </div>
-                        <div class="stats-grid">
-                            <div class="stat-item">
-                                <div class="stat-value text-gradient">0,74</div>
-                                <div class="stat-label">Gini-Koeffizient <br>(Höchste Ungleichheit in Eurozone)</div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-value" data-stability="40%" data-brat="40% 🔥">40%</div>
-                                <div class="stat-label">kontrolliert das reichste 1% <br>der Bevölkerung</div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-value" data-stability="88%" data-brat="88% 🏢">88%</div>
-                                <div class="stat-label">des Betriebsvermögens <br>hält das reichste 1%</div>
-                            </div>
+                        <div class="chart-container">
+                            <canvas id="wealth-chart"></canvas>
                         </div>
-                        <div class="stats-infographic">
-                            <div class="infographic-bar">
-                                <div class="bar-fill bar-top-1" style="width: 40%;" title="Reichstes 1%: 40% Vermögen"></div>
-                                <div class="bar-fill bar-next-9" style="width: 45%;" title="Nächste 9%: 45% Vermögen"></div>
-                                <div class="bar-fill bar-bottom-90" style="width: 15%;" title="Ärmere 90%: 15% Vermögen"></div>
+                        <div class="stats-summary-grid">
+                            <div class="summary-item">
+                                <div class="summary-val text-gradient">0,74</div>
+                                <div class="summary-lbl">Gini-Koeffizient</div>
                             </div>
-                            <div class="infographic-legend">
-                                <span class="legend-item"><span class="legend-color color-top-1"></span> Reichstes 1%</span>
-                                <span class="legend-item"><span class="legend-color color-next-9"></span> Nächste 9%</span>
-                                <span class="legend-item"><span class="legend-color color-bottom-90"></span> Restliche 90%</span>
+                            <div class="summary-item">
+                                <div class="summary-val">40%</div>
+                                <div class="summary-lbl">hält das reichste 1%</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-val">88%</div>
+                                <div class="summary-lbl">Betriebsvermögen-Konzentration</div>
                             </div>
                         </div>
                     </div>
@@ -173,11 +169,100 @@
                         <div>
                             <h5 data-stability="Das Leistungsfähigkeitsprinzip (Freizeittheorie)" data-brat="Die Macht des reinen Besitzes">Das Leistungsfähigkeitsprinzip (Freizeittheorie)</h5>
                             <p class="text-muted" data-stability="Massiver Vermögensbesitz verleiht ökonomische Macht und befreit vom Zwang zur Lohnarbeit. Dieses maximale Freizeitpotenzial stellt einen objektiven Wohlstandsfaktor dar, der eine eigenständige steuerliche Veranlagung rechtfertigt." data-brat="Wer 20 Millionen Euro besitzt, muss nie wieder für Geld arbeiten. Diese Freiheit und der damit verbundene gesellschaftliche Einfluss stellen eine enorme wirtschaftliche Kraft dar, die das aktuelle Steuersystem komplett ignoriert.">
-                                Massiver Vermögensbesitz verleiht ökonomische Macht und befreit vom Zwang zur Lohnarbeit. Dieses maximale Freizeitpotenzial stellt einen objektiven Wohlstandsfaktor dar, der eine eigenständige steuerliche Veranlagung rechtfertigt.
+                                Vermögensbesitz verleiht Macht, exzellente Bonität und gesellschaftlichen Einfluss. Diese Vorteile stellen eine eigenständige wirtschaftliche Leistungsfähigkeit dar. Zudem entzieht massiver Besitz Individuen dem Zwang zur Lohnarbeit, was als maximales Freizeitpotenzial einen objektiven Wohlstandsfaktor begründet.
                             </p>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- INFORMATIVE SECTION: BUDGET & MITTELVERWENDUNG (NEW) -->
+        <section class="budget-section" id="budget">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge" data-stability="Bundeshaushalt & Sondervermögen" data-brat="Wohin fließen die Milliarden?">Bundeshaushalt & Sondervermögen</span>
+                    <h2 class="section-title" data-stability="Der ZIAG-Zukunftsfonds – Zweckgebundene Mittelverwendung" data-brat="Deine Steuern in Action: Der Haushaltsplan">Der ZIAG-Zukunftsfonds – Zweckgebundene Mittelverwendung</h2>
+                    <p class="section-subtitle" data-stability="Erfahren Sie exakt, wie das jährliche ZIAG-Aufkommen von 35 bis 42 Milliarden Euro zweckgebunden investiert wird." data-brat="Kein Versickern in schwarzen Haushaltslöchern: 100% der ZIAG-Milliarden sind gesetzlich für Bildung, Klima und Schiene reserviert. Hier ist der Beweis.">
+                        Erfahren Sie exakt, wie das jährliche ZIAG-Aufkommen von 35 bis 42 Milliarden Euro zweckgebunden investiert wird.
+                    </p>
+                </div>
+
+                <div class="budget-grid">
+                    
+                    <!-- Dynamic ChartJS Spend Allocation -->
+                    <div class="glass-card budget-chart-card">
+                        <h4>Verteilung des jährlichen Budgets (€40 Mrd. Schätzung)</h4>
+                        <div class="budget-canvas-container">
+                            <canvas id="budget-spend-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Budget Detail Cards -->
+                    <div class="budget-details-list">
+                        <div class="glass-card budget-detail-item" data-delay="0.1">
+                            <span class="detail-color-tag tag-infra"></span>
+                            <div>
+                                <h4 data-stability="Öffentliche Infrastruktur (15 Mrd. €)" data-brat="Schienen, Brücken, Busse (15 Mrd. €)">Öffentliche Infrastruktur (15 Mrd. €)</h4>
+                                <p data-stability="Sanierung von Autobahnbrücken, Ausbau des Schienennetzes und massive Subventionierung des ÖPNV zur Gewährleistung flächendeckender Mobilität." data-brat="Komplette Runderneuerung der Deutschen Bahn, Ausbau von Radwegen und bezahlbarer Nahverkehr für alle – bundesweit.">Sanierung von Autobahnbrücken, Ausbau des Schienennetzes und massive Subventionierung des ÖPNV zur Gewährleistung flächendeckender Mobilität.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card budget-detail-item" data-delay="0.2">
+                            <span class="detail-color-tag tag-climate"></span>
+                            <div>
+                                <h4 data-stability="Klimatransformation & Energie (12 Mrd. €)" data-brat="Grüne Energie & Wärmewende (12 Mrd. €)">Klimatransformation & Energie (12 Mrd. €)</h4>
+                                <p data-stability="Co-Finanzierung kommunaler Fernwärmenetze, Förderung von Wind- und Solaranlagen sowie zinslose Kredite für energetische Sanierung." data-brat="Energiewende endlich anpacken: Schnellerer Ausbau von Windrädern, Solaranlagen und grüne Fernwärme in jedem Viertel.">Co-Finanzierung kommunaler Fernwärmenetze, Förderung von Wind- und Solaranlagen sowie zinslose Kredite für energetische Sanierung.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card budget-detail-item" data-delay="0.3">
+                            <span class="detail-color-tag tag-edu"></span>
+                            <div>
+                                <h4 data-stability="Bildung & Schulsanierung (10 Mrd. €)" data-brat="Schulen & Uni-Digitalisierung (10 Mrd. €)">Bildung & Schulsanierung (10 Mrd. €)</h4>
+                                <p data-stability="Beseitigung des Sanierungsstaus an Schulen und Universitäten, moderne digitale Klassenzimmer und kostenloses Schulessen." data-brat="Schimmelnde Klassenzimmer waren gestern. Moderne Laptops, schnelles WLAN und topmoderne Gebäude für die nächste Generation.">Beseitigung des Sanierungsstaus an Schulen und Universitäten, moderne digitale Klassenzimmer und kostenloses Schulessen.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card budget-detail-item" data-delay="0.4">
+                            <span class="detail-color-tag tag-relief"></span>
+                            <div>
+                                <h4 data-stability="Mittelschichts-Entlastung (3 Mrd. €)" data-brat="Senkung der Sozialabgaben (3 Mrd. €)">Mittelschichts-Entlastung (3 Mrd. €)</h4>
+                                <p data-stability="Direkte Senkung der Sozialabgaben und Entlastung kleinerer Einkommen zur Stärkung der inländischen Binnennachfrage." data-brat="Das Geld fließt zurück zu dir: Senkung der Abgabenlast auf normale Gehälter, damit am Monatsende mehr übrig bleibt.">Direkte Senkung der Sozialabgaben und Entlastung kleinerer Einkommen zur Stärkung der inländischen Binnennachfrage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Visual Roadmap (Informative Timeline) -->
+                <div class="timeline-container mt-4">
+                    <h3 class="text-center text-gradient mb-3" data-stability="Der Weg zur Einführung des ZIAG" data-brat="Der ZIAG Launch-Fahrplan">Der Weg zur Einführung des ZIAG</h3>
+                    <div class="timeline">
+                        <div class="timeline-step">
+                            <div class="step-circle">2026</div>
+                            <div class="step-content glass-card">
+                                <h5 data-stability="Gesetzesinitiative & Lesungen" data-brat="Bundestag Debatte">Gesetzesinitiative & Lesungen</h5>
+                                <p class="text-muted" data-stability="Einbringung des Gesetzesentwurfs in den Bundestag, Anhörung von Wirtschafts- und Steuerexperten." data-brat="Wir bringen das Gesetz in den Bundestag. Debatten, Anhörungen und Expertenprüfungen laufen.">Einbringung des Gesetzesentwurfs in den Bundestag, Anhörung von Wirtschafts- und Steuerexperten.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle">Okt '26</div>
+                            <div class="step-content glass-card">
+                                <h5 data-stability="Errichtung des ZDVR & AVM-Test" data-brat="Software-Build & Register">Errichtung des ZDVR & AVM-Test</h5>
+                                <p class="text-muted" data-stability="Aufbau des Zentralen Digitalen Vermögensregisters. Schnittstellen-Tests mit Kataster- und Finanzämtern." data-brat="Programmierung des Digital-Registers (ZDVR). Schnittstellen stehen, KI-Wertermittlung läuft im Test.">Aufbau des Zentralen Digitalen Vermögensregisters. Schnittstellen-Tests mit Kataster- und Finanzämtern.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step active">
+                            <div class="step-circle">Jan '27</div>
+                            <div class="step-content glass-card">
+                                <h5 data-stability="Inkrafttreten & Erster Stichtag" data-brat="Live-Betrieb & First Check">Inkrafttreten & Erster Stichtag</h5>
+                                <p class="text-muted" data-stability="Das ZIAG tritt offiziell in Kraft (§ 9). Erste digitale Meldungen und Bewertungen laufen." data-brat="Das Gesetz greift offiziell. Erste Berechnungen und Abbuchungen werden abgewickelt.">Das ZIAG tritt offiziell in Kraft (§ 9). Erste digitale Meldungen und Bewertungen laufen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -342,29 +427,49 @@
             </div>
         </section>
 
-        <!-- INTERACTIVE LAW EXPLORER (BUNDESTAG STYLE) -->
+        <!-- INTERACTIVE LAW EXPLORER (BUNDESTAG STYLE) - FULL TEXT -->
         <section class="law-section" id="law">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="badge" data-stability="Gesetzesentwurf der 21. Wahlperiode" data-brat="Der offizielle Gesetzestext">Gesetzesentwurf der 21. Wahlperiode</span>
-                    <h2 class="section-title" data-stability="Entwurf des Zukunftsinvestitions-Abgabegesetzes" data-brat="Das ZIAG-Gesetz im Detail">Entwurf des Zukunftsinvestitions-Abgabegesetzes</h2>
-                    <p class="section-subtitle" data-stability="Erkunden Sie den Gesetzentwurf § für § mit begleitenden Kommentaren und Übersetzungen." data-brat="Die echten Paragrafen. Klicke dich durch die Paragrafen, um zu sehen, wie wir Ausweichmanöver stoppen und den Mittelstand schützen.">
-                        Erkunden Sie den Gesetzentwurf § für § mit begleitenden Kommentaren und Übersetzungen.
+                    <span class="badge" data-stability="Offizielles Dokument – Deutscher Bundestag" data-brat="Der komplette Gesetzestext (ZIAG)">Offizielles Dokument – Deutscher Bundestag</span>
+                    <h2 class="section-title" data-stability="Entwurf des Zukunftsinvestitions-Abgabegesetzes" data-brat="Gesetzentwurf & Begründung">Entwurf des Zukunftsinvestitions-Abgabegesetzes</h2>
+                    <p class="section-subtitle" data-stability="Erkunden Sie das vollständige Dokument inklusive Vorblatt, Paragrafen und der Begründung des Bundesverfassungsgerichts." data-brat="Das komplette Gesetz § 1-9 inklusive des amtlichen Vorblatts und aller Begründungen. 100% transparent.">
+                        Erkunden Sie das vollständige Dokument inklusive Vorblatt, Paragrafen und der Begründung des Bundesverfassungsgerichts.
                     </p>
                 </div>
 
                 <div class="law-explorer-layout">
-                    <!-- Left: Law Navigation & Accordion -->
+                    <!-- Left: Law Navigation & Accordion (Expanded to include full bill) -->
                     <div class="law-document glass-card">
                         <div class="document-header">
                             <div class="doc-meta">
                                 <span>DEUTSCHER BUNDESTAG</span>
-                                <span>Drucksache 21/XXXX</span>
+                                <span>21. Wahlperiode – Drucksache 21/XXXX</span>
                             </div>
-                            <h3 class="document-title">Entwurf eines Gesetzes zur Erhebung einer progressiven Zukunftsinvestitionsabgabe auf Höchstvermögen (ZIAG)</h3>
+                            <h3 class="document-title">Gesetz zur Erhebung einer progressiven Zukunftsinvestitionsabgabe auf Höchstvermögen (Zukunftsinvestitions-Abgabegesetz – ZIAG)</h3>
                         </div>
                         
                         <div class="law-accordion">
+                            <!-- VORBLATT SECTION (NEW) -->
+                            <div class="accordion-item" data-section="vorblatt">
+                                <button class="accordion-trigger" aria-expanded="false" aria-controls="section-vorblatt-content">
+                                    <span class="sec-number">A-D</span> Vorblatt (Problem, Lösung, Alternativen)
+                                </button>
+                                <div class="accordion-content" id="section-vorblatt-content">
+                                    <h5>A. Problem und Ziel</h5>
+                                    <p>Die Transformation der deutschen Volkswirtschaft hin zur Klimaneutralität sowie der Erhalt der industriellen Wettbewerbsfähigkeit erfordern erhebliche öffentliche Mittel. Gleichzeitig schränken die strikten Vorgaben der verfassungsrechtlichen Schuldenbremse die Aufnahme von Krediten ein. Demgegenüber steht eine historisch einmalige Konzentration von privatem Vermögen. Um die vertikale Steuergerechtigkeit wiederherzustellen, ungenutzte Vermögenssubstanzen für das Gemeinwesen zu aktivieren und die historischen verfassungsrechtlichen Hürden einer klassischen Vermögensteuer dauerhaft zu überwinden, wird ein neues, eigenständiges Abgabensystem eingeführt.</p>
+                                    
+                                    <h5>B. Lösung</h5>
+                                    <p>Einführung des Zukunftsinvestitions-Abgabegesetzes (ZIAG). Das Gesetz sieht eine bundeseinheitliche Abgabe auf das Nettovermögen natürlicher Personen vor. Zur vollständigen Abschirmung des breiten und gehobenen Mittelstandes, des klassischen selbstgenutzten Wohneigentums sowie der privaten Altersvorsorge sieht das Gesetz außergewöhnlich hohe persönliche Freibeträge vor. Für produktives Betriebsvermögen gelten gesonderte Verschonungsregeln, um Investitionskraft und Arbeitsplätze zu sichern. Die Wertermittlung erfolgt voll digitalisiert und automatisiert über ein neu einzurichtendes Zentrales Digitales Vermögensregister (ZDVR) unter Rückgriff auf KI-gestützte Bewertungsverfahren der Finanzverwaltung.</p>
+                                    
+                                    <h5>C. Alternativen</h5>
+                                    <p>Keine. Eine weitere Erhöhung der Einkommensteuer würde ausschließlich den Faktor Arbeit und damit die Mittelschicht belasten, ohne die ungleiche Vermögenssubstanz an der Spitze zu erfassen. Eine Erhöhung der Umsatzsteuer würde regressive Wirkungen entfalten und Geringverdiener überproportional belasten.</p>
+                                    
+                                    <h5>D. Finanzielle Auswirkungen und Haushaltsausgaben</h5>
+                                    <p>Das ZIAG generiert nach wissenschaftlichen Schätzungen, unter Berücksichtigung von potenziellen Ausweichreaktionen, ein jährliches Aufkommen von ca. 35 bis 42 Milliarden Euro. Da es sich um eine Bundesabgabe mit zweckgebundener Verwendung handelt, fließen die Mittel direkt in einen Sonderfonds für Infrastruktur, Bildung und ökologische Transformation.</p>
+                                </div>
+                            </div>
+
                             <!-- Accordion Item 1 -->
                             <div class="accordion-item active" data-section="1">
                                 <button class="accordion-trigger" aria-expanded="true" aria-controls="section-1-content">
@@ -448,7 +553,7 @@
                             <!-- Accordion Item 8 -->
                             <div class="accordion-item" data-section="8">
                                 <button class="accordion-trigger" aria-expanded="false" aria-controls="section-8-content">
-                                    <span class="sec-number">§ 8</span> Abwehr von Ausweichreaktionen
+                                    <span class="sec-number">§ 8</span> Abwehr von Ausweichreaktionen (Wegzug)
                                 </button>
                                 <div class="accordion-content" id="section-8-content">
                                     <p>(1) Verlegt eine unbeschränkt abgabepflichtige Person ihren Wohnsitz oder gewöhnlichen Aufenthalt in ein ausländisches Steuergebiet, unterliegt sie für einen Zeitraum von zehn Jahren nach dem Wegzug einer nachgelagerten, beschränkten Abgabepflicht auf ihr im Inland verbleibendes oder generiertes Vermögen.</p>
@@ -465,6 +570,25 @@
                                     <p>Dieses Gesetz tritt am 1. Januar 2027 in Kraft.</p>
                                 </div>
                             </div>
+
+                            <!-- BEGRÜNDUNG SECTION (NEW) -->
+                            <div class="accordion-item" data-section="begruendung">
+                                <button class="accordion-trigger" aria-expanded="false" aria-controls="section-begruendung-content">
+                                    <span class="sec-number">Begr.</span> Begründung (Allgemeiner & Besonderer Teil)
+                                </button>
+                                <div class="accordion-content" id="section-begruendung-content">
+                                    <h5>I. Allgemeiner Teil</h5>
+                                    <p>Das ZIAG ist eine verfassungskonforme Antwort auf die veränderten wirtschaftlichen Realitäten des 21. Jahrhunderts. Die Gesetzgebungskompetenz des Bundes ergibt sich aus Art. 105 Abs. 2 GG (konkurrierende Gesetzgebung für Bundesabgaben). Das Gesetz heilt die Mängel des historischen Bundesverfassungsgerichtsurteils von 1995, indem es durch die Nutzung des Zentralen Digitalen Vermögensregisters (ZDVR) eine ausnahmslose, gleichmäßige und verkehrswertnahe Echtzeitbewertung aller Assetklassen vorschreibt. Immobilien und Aktienpakete werden identisch behandelt. Die extrem hohen Freibeträge von 10 Millionen Euro stellen sicher, dass die Abgabe keine breitenwirksame Substanzsteuer ist, sondern ein zielgerichtetes Instrument zur Abschöpfung exzessiver, gesellschaftlich wirksamer Machtkonzentrationen an der absoluten Spitze.</p>
+                                    
+                                    <h5>II. Besonderer Teil (Einzelbegründung)</h5>
+                                    <ul>
+                                        <li><strong>Zu § 3 (Wertermittlung):</strong> Durch den Einsatz moderner Finanzalgorithmen (AVMs) wird der historische Kritikpunkt eines unüberwindbaren bürokratischen Erhebungsaufwands hinfällig. Die Verwaltung greift auf automatisierte Datensätze zurück, was den Erfüllungsaufwand minimiert.</li>
+                                        <li><strong>Zu § 4 und § 5 (Freibeträge & Verschonung):</strong> Die bewusste Festlegung der Grenzen auf 10 Millionen Euro (privat) beziehungsweise 25 Millionen Euro (Betriebsvermögen) schützt den gesamten deutschen Mittelstand. Familienunternehmen, Handwerksbetriebe und normale Immobilienbesitzer werden vollständig geschont. Die Abgabe trifft ausschließlich das oberste halbe Prozent der Bevölkerung.</li>
+                                        <li><strong>Zu § 7 (Belastungsobergrenze):</strong> Diese Vorschrift garantiert die verfassungsrechtlich geforderte „Privatnützigkeit“ des Eigentums und verhindert eine erdrosselnde Wirkung in wirtschaftlichen Krisenjahren.</li>
+                                        <li><strong>Zu § 8 (Ausweichschutz):</strong> Die zehnjährige Nachhaftung bei Wegzug stellt in Kombination mit der europarechtlichen Wegzugsbesteuerung sicher, dass eine rein steuerlich motivierte Abwanderung ökonomisch irrational wird.</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     
@@ -475,17 +599,7 @@
                             <h4>Was bedeutet das konkret?</h4>
                         </div>
                         <div class="pane-content" id="commentary-box">
-                            <!-- Dynamic Content injected via JS based on selected section. Showing Section 1 as default -->
-                            <div class="commentary-item" id="commentary-1">
-                                <div class="bubble-section">
-                                    <h5>🗣️ Übersetzung in Klartext</h5>
-                                    <p>Deutschland hat einen massiven Investitionsstau (Schulen, Bahnen, Brücken) bei gleichzeitig rekordverdächtiger Vermögensungleichheit. Das ZIAG schafft eine verfassungskonforme Abgabe, die zweckgebunden ist: Jeder eingezahlte Euro darf ausschließlich für die Sanierung und Modernisierung der Lebensgrundlagen aller ausgegeben werden.</p>
-                                </div>
-                                <div class="bubble-section">
-                                    <h5>⚖️ Begründung des Gesetzgebers</h5>
-                                    <p>Das ZIAG nutzt Art. 105 Abs. 2 GG (konkurrierende Gesetzgebungskraft für Bundesabgaben). Es ist als Bundesabgabe konzipiert, die zur Erfüllung nationaler Zukunftsaufgaben und zur Abwendung verfassungswidriger gesellschaftlicher Spaltungen zwingend geboten ist.</p>
-                                </div>
-                            </div>
+                            <!-- Dynamic Content injected via JS based on selected section -->
                         </div>
                     </div>
                 </div>

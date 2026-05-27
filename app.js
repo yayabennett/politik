@@ -16,6 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
         carouselIndex: 0
     };
 
+    // --- CHART INSTANCES ---
+    let wealthChart = null;
+    let budgetChart = null;
+
     // --- DOM ELEMENTS ---
     const body = document.body;
     const perspectiveSwitch = document.getElementById('perspective-switch');
@@ -70,6 +74,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- LAW COMMENTARY DATABASE ---
     const lawCommentary = {
+        'vorblatt': {
+            stability: {
+                title: "Der gesetzliche Rahmen",
+                text: "Das Vorblatt umreißt die doppelte Notwendigkeit: Der massive staatliche Investitionsstau hemmt das Wachstum, während extreme Vermögensungleichheit die soziale Stabilität gefährdet. Das ZIAG überwindet diese Krisen durch die verfassungskonforme Aktivierung von Höchstvermögen.",
+                legal: "Die Zielsetzung entspricht dem verfassungsrechtlichen Sozialstaatsprinzip (Art. 20 Abs. 1 GG) und der im Grundgesetz verankerten Sozialpflichtigkeit des Eigentums (Art. 14 Abs. 2 GG)."
+            },
+            u35: {
+                title: "Problem erkannt, ZIAG gebannt!",
+                text: "Kein Geld für Schulen und Züge wegen der Schuldenbremse? Das ist eine Ausrede. Während das Land verfällt, stapeln sich Milliarden bei den obersten 0,5%. Das ZIAG löst beide Probleme auf einmal – klimagerecht und sozial ausgewogen.",
+                legal: "Verfassungskonform und zukunftsgerichtet. Artikel 14 des Grundgesetzes sagt klar: 'Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.'"
+            }
+        },
         '1': {
             stability: {
                 title: "Zweckbindung garantiert",
@@ -170,12 +186,24 @@ document.addEventListener('DOMContentLoaded', () => {
             stability: {
                 title: "Rechtssichere Übergangsfrist",
                 text: "Das Inkrafttreten zum 1. Januar 2027 gewährt der Finanzverwaltung und den Abgabepflichtigen ausreichend Zeit, um die technischen Bewertungsverfahren vorzubereiten.",
-                legal: "Die Frist verhindert eine unzulässige Rückwirkung und sichert den verfassungsrechtlich gebotenen Vertrauensschutz der Bürger."
+                legal: "Die Frist verhindert eine unzulässige Rückwirkung und sichert den verfassungsrechtlich geboten Vertrauensschutz der Bürger."
             },
             u35: {
                 title: "Startschuss 2027",
                 text: "Am 1. Januar 2027 geht es offiziell los. Genug Zeit, um die KI-Register scharfzuschalten und die Weichen für Deutschlands Zukunft neu zu stellen.",
                 legal: "Rechtssicheres Inkrafttreten ohne rückwirkende Belastung. Planbarkeit für alle Beteiligten."
+            }
+        },
+        'begruendung': {
+            stability: {
+                title: "Heilung historischer Mängel",
+                text: "Die Begründung heilt das Urteil des BVerfG von 1995. Damals wurde die Vermögensteuer verworfen, weil Immobilien ungleich bewertet wurden. Das ZIAG bewertet alles verkehrswertnah am Marktpreis.",
+                legal: "Die Begründung untermauert die Gesetzgebungskompetenz des Bundes nach Art. 105 Abs. 2 GG. Sie beweist die Verhältnismäßigkeit und Gleichmäßigkeit der Abgabenerhebung."
+            },
+            u35: {
+                title: "Rechtlich komplett wasserdicht!",
+                text: "Früher gab es Ausnahmen für Immobilienbesitzer. Das ZIAG heilt das BVerfG-Urteil von 1995: Immobilien und Wertpapiere werden gleich bewertet. Keine Schlupflöcher mehr.",
+                legal: "Das Bundesverfassungsgericht verlangte Gleichbehandlung aller Vermögenswerte. Das ZIAG löst dies digital durch Echtzeit-Kataster-AVMs. Absolut sicher."
             }
         }
     };
@@ -186,6 +214,31 @@ document.addEventListener('DOMContentLoaded', () => {
         calculateZIAG();
         updateLawCommentary();
         updateCarousel();
+        initCharts();
+        initAnimations();
+    }
+
+    // --- GSAP ENTRANCE ANIMATIONS (PREMIUM VISUAL EFFECT) ---
+    function initAnimations() {
+        // Only run animations if GSAP is loaded
+        if (typeof gsap !== 'undefined') {
+            const tl = gsap.timeline();
+            
+            tl.from('.campaign-badge', { opacity: 0, y: -20, duration: 0.6, ease: 'power3.out' });
+            tl.from('.hero-title span', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out', stagger: 0.15 }, '-=0.3');
+            tl.from('.hero-description', { opacity: 0, y: 15, duration: 0.6, ease: 'power3.out' }, '-=0.4');
+            tl.from('.hero-buttons', { opacity: 0, y: 15, duration: 0.6, ease: 'power3.out' }, '-=0.4');
+            tl.from('.hero-stats-card', { opacity: 0, x: 40, duration: 1.0, ease: 'power3.out' }, '-=0.8');
+            
+            // Subtle floating motion for the glass card
+            gsap.to('.hero-stats-card', {
+                y: -8,
+                duration: 4,
+                ease: 'power1.inOut',
+                yoyo: true,
+                repeat: -1
+            });
+        }
     }
 
     // --- EVENT LISTENERS ---
@@ -280,6 +333,133 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- CHART.JS VISUALIZATIONS (DYNAMICS) ---
+    function initCharts() {
+        if (typeof Chart === 'undefined') return;
+
+        // --- CHART 1: WEALTH INEQUALITY ---
+        const ctxWealth = document.getElementById('wealth-chart').getContext('2d');
+        const wealthColors = getWealthChartColors();
+        const fontColor = state.perspective === 'u35' ? '#ffffff' : '#475569';
+        
+        wealthChart = new Chart(ctxWealth, {
+            type: 'doughnut',
+            data: {
+                labels: ['Reichstes 1%', 'Nächste 9%', 'Restliche 90%'],
+                datasets: [{
+                    data: [40, 45, 15],
+                    backgroundColor: wealthColors,
+                    borderWidth: state.perspective === 'u35' ? 2 : 1,
+                    borderColor: state.perspective === 'u35' ? '#0c0c0c' : '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: fontColor,
+                            font: {
+                                family: 'Inter',
+                                size: 10,
+                                weight: '600'
+                            },
+                            padding: 10
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.label}: ${context.raw}% des Gesamtvermögens`;
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // --- CHART 2: ZIAG FUND SPENDING ALLOCATION ---
+        const ctxSpend = document.getElementById('budget-spend-chart').getContext('2d');
+        const spendColors = getSpendChartColors();
+        
+        budgetChart = new Chart(ctxSpend, {
+            type: 'polarArea',
+            data: {
+                labels: ['Infrastruktur', 'Klima & Energie', 'Bildung & Schulen', 'Mittelschicht-Entlastung'],
+                datasets: [{
+                    data: [15, 12, 10, 3], // Billions €
+                    backgroundColor: spendColors,
+                    borderWidth: state.perspective === 'u35' ? 2 : 1,
+                    borderColor: state.perspective === 'u35' ? '#0c0c0c' : '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        ticks: {
+                            display: false
+                        },
+                        grid: {
+                            color: state.perspective === 'u35' ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.05)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: fontColor,
+                            font: {
+                                family: 'Inter',
+                                size: 10,
+                                weight: '600'
+                            },
+                            padding: 8
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.label}: ${context.raw} Mrd. € zweckgebunden`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function getWealthChartColors() {
+        if (state.perspective === 'u35') {
+            return ['#84cc16', '#f97316', '#171717']; // Lime Green, Neon Orange, Charcoal
+        }
+        return ['#0d9488', '#475569', '#cbd5e1']; // Teal, Slate Gray, Light Gray
+    }
+
+    function getSpendChartColors() {
+        if (state.perspective === 'u35') {
+            // Neon U35 Brat colors
+            return [
+                'rgba(132, 204, 22, 0.8)',  // Lime
+                'rgba(163, 230, 53, 0.7)',  // Light Lime
+                'rgba(249, 115, 22, 0.8)',  // Orange
+                'rgba(234, 88, 12, 0.7)'    // Red Orange
+            ];
+        }
+        // Corporate Stabilität colors
+        return [
+            'rgba(13, 148, 136, 0.85)',  // Teal
+            'rgba(16, 185, 129, 0.85)',  // Emerald
+            'rgba(6, 182, 212, 0.85)',   // Cyan
+            'rgba(245, 158, 11, 0.85)'   // Orange
+        ];
+    }
+
     // --- LOGIC: PERSPECTIVE TOGGLE (STABILITÄT VS BRAT) ---
     function togglePerspective() {
         if (state.perspective === 'stability') {
@@ -296,7 +476,39 @@ document.addEventListener('DOMContentLoaded', () => {
         
         updatePerspectiveTexts();
         updateLawCommentary();
-        calculateZIAG(); // Recalculate to update mode-specific texts inside calculator
+        updateChartColors();
+        calculateZIAG(); // Recalculate to update values & styling
+        
+        // Trigger a subtle GSAP transition on page titles when morphing
+        if (typeof gsap !== 'undefined') {
+            gsap.from('.hero-title span', { opacity: 0.5, scale: 0.98, duration: 0.4, ease: 'power2.out' });
+        }
+    }
+
+    function updateChartColors() {
+        if (!wealthChart || !budgetChart) return;
+
+        const wealthColors = getWealthChartColors();
+        const spendColors = getSpendChartColors();
+        const fontColor = state.perspective === 'u35' ? '#ffffff' : '#475569';
+        const gridColor = state.perspective === 'u35' ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.05)';
+        const borderColor = state.perspective === 'u35' ? '#0c0c0c' : '#ffffff';
+        const borderWidth = state.perspective === 'u35' ? 2 : 1;
+
+        // Update Wealth Chart
+        wealthChart.data.datasets[0].backgroundColor = wealthColors;
+        wealthChart.data.datasets[0].borderColor = borderColor;
+        wealthChart.data.datasets[0].borderWidth = borderWidth;
+        wealthChart.options.plugins.legend.labels.color = fontColor;
+        wealthChart.update('active');
+
+        // Update Spend Chart
+        budgetChart.data.datasets[0].backgroundColor = spendColors;
+        budgetChart.data.datasets[0].borderColor = borderColor;
+        budgetChart.data.datasets[0].borderWidth = borderWidth;
+        budgetChart.options.plugins.legend.labels.color = fontColor;
+        budgetChart.options.scales.r.grid.color = gridColor;
+        budgetChart.update('active');
     }
 
     function updatePerspectiveTexts() {
@@ -420,7 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return income * 0.45 - 17800;
     }
 
-    // Animate large numbers on change
+    // Animate large numbers on change (silky smooth counter ticking)
     function animateNumber(element, targetValue, duration) {
         const start = parseInt(element.textContent.replace(/\./g, '')) || 0;
         const range = targetValue - start;
@@ -468,6 +680,23 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const content = db[currentPerspective];
         
+        // Apply smooth GSAP opacity transition to commentaries if GSAP is available
+        if (typeof gsap !== 'undefined' && commentaryBox.children.length > 0) {
+            gsap.to('#commentary-box', {
+                opacity: 0,
+                y: -5,
+                duration: 0.2,
+                onComplete: () => {
+                    renderCommentaryHTML(content, currentPerspective);
+                    gsap.to('#commentary-box', { opacity: 1, y: 0, duration: 0.3 });
+                }
+            });
+        } else {
+            renderCommentaryHTML(content, currentPerspective);
+        }
+    }
+
+    function renderCommentaryHTML(content, currentPerspective) {
         commentaryBox.innerHTML = `
             <div class="commentary-item active">
                 <div class="bubble-section">

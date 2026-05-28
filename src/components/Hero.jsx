@@ -20,7 +20,7 @@ export default function Hero({ perspective }) {
     }, '-=0.3');
     tl.from('.hero-description', { opacity: 0, y: 15, duration: 0.6, ease: 'power3.out' }, '-=0.4');
     tl.from('.hero-buttons', { opacity: 0, y: 15, duration: 0.6, ease: 'power3.out' }, '-=0.4');
-    tl.from('.hero-social-card', { opacity: 0, x: 40, duration: 1.0, ease: 'power3.out' }, '-=0.8');
+    tl.from('.hero-visual', { opacity: 0, x: 40, duration: 1.0, ease: 'power3.out' }, '-=0.8');
     
     // Smooth infinite floating card loop
     gsap.to('.hero-social-card', {

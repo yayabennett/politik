@@ -1787,7 +1787,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
     padding: 32px;
     backdrop-filter: blur(var(--blur-glass));
     box-shadow: var(--box-shadow-premium);
-    transition: var(--transition-all);
+    transition: background-color var(--transition-speed) var(--transition-easing),
+                border-color var(--transition-speed) var(--transition-easing),
+                box-shadow var(--transition-speed) var(--transition-easing);
     text-align: left;
 }
 

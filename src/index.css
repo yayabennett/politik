@@ -1777,10 +1777,19 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 .leader-spotlight-card {
-    border-left: 6px solid var(--accent-color) !important;
+    border-left: 8px solid var(--accent-color) !important;
+    border: 2px solid rgba(13, 148, 136, 0.25) !important;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(13, 148, 136, 0.03) 100%) !important;
+    box-shadow: 0 25px 60px -15px rgba(13, 148, 136, 0.15), var(--box-shadow-premium) !important;
     margin-bottom: 48px;
     position: relative;
     overflow: hidden;
+    transition: var(--transition-all);
+}
+
+.leader-spotlight-card:hover {
+    box-shadow: 0 35px 70px -10px rgba(13, 148, 136, 0.22), var(--box-shadow-hover) !important;
+    border-color: rgba(13, 148, 136, 0.45) !important;
 }
 
 .spotlight-badge {
@@ -1825,7 +1834,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 .leader-avatar {
-    width: 220px;
+    width: 250px; /* Increased size to stand out prominently */
     height: auto;
     aspect-ratio: 4 / 5;
     border-radius: var(--border-radius-md);
@@ -1835,7 +1844,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     justify-content: center;
     position: relative;
     margin-bottom: 20px;
-    box-shadow: var(--box-shadow-premium);
+    box-shadow: 0 10px 25px rgba(13, 148, 136, 0.15), var(--box-shadow-premium);
     overflow: hidden;
 }
 

@@ -67,8 +67,11 @@ export default function Team() {
         {/* Three Column Grid for Co-Leader, Office Worker, and Azubi */}
         <div className="team-grid">
           
-          {/* Maxi - Co-Leader */}
-          <div className="glass-card team-card">
+          {/* Maxi - Co-Leader (Highlighted) */}
+          <div className="glass-card team-card team-card-highlighted">
+            <div className="card-highlight-badge">
+              <Compass size={12} /> Co-Leitung & Kampagnensystem
+            </div>
             <div className="team-avatar-container">
               <div className="team-avatar">
                 <img src="/team/maxi.png" alt="Maxi" className="avatar-img" />

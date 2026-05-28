@@ -2122,4 +2122,37 @@ input[type="range"]::-webkit-slider-thumb:hover {
     top: -2px;
 }
 
+/* Co-Leader Highlight styles */
+.team-card-highlighted {
+    border-left: 4px solid var(--accent-neon) !important;
+    position: relative;
+    overflow: hidden;
+    padding-top: 54px !important;
+}
+
+.card-highlight-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent-neon) 0%, var(--accent-color) 100%);
+    padding: 6px 12px;
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+
+.team-card-highlighted:hover {
+    box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.18), 
+                0 0 0 1px rgba(16, 185, 129, 0.08);
+}
+
 

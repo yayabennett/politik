@@ -1,14 +1,10 @@
 import React, { useRef } from 'react';
-import { Doughnut } from 'react-chartjs-2';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-// Register Chart.js elements
-ChartJS.register(ArcElement, Tooltip, Legend);
-
 export default function Hero({ perspective }) {
   const containerRef = useRef(null);
+  const isU35 = perspective === 'u35';
 
   // GSAP Entrance Animations
   useGSAP(() => {
@@ -24,10 +20,10 @@ export default function Hero({ perspective }) {
     }, '-=0.3');
     tl.from('.hero-description', { opacity: 0, y: 15, duration: 0.6, ease: 'power3.out' }, '-=0.4');
     tl.from('.hero-buttons', { opacity: 0, y: 15, duration: 0.6, ease: 'power3.out' }, '-=0.4');
-    tl.from('.hero-stats-card', { opacity: 0, x: 40, duration: 1.0, ease: 'power3.out' }, '-=0.8');
+    tl.from('.hero-social-card', { opacity: 0, x: 40, duration: 1.0, ease: 'power3.out' }, '-=0.8');
     
     // Smooth infinite floating card loop
-    gsap.to('.hero-stats-card', {
+    gsap.to('.hero-social-card', {
       y: -8,
       duration: 4,
       ease: 'power1.inOut',
@@ -35,48 +31,6 @@ export default function Hero({ perspective }) {
       repeat: -1
     });
   }, { scope: containerRef });
-
-  // Dynamic ChartJS Configuration
-  const isU35 = perspective === 'u35';
-  
-  const chartData = {
-    labels: ['Reichstes 1%', 'Nächste 9%', 'Restliche 90%'],
-    datasets: [{
-      data: [40, 45, 15],
-      backgroundColor: isU35 
-        ? ['#84cc16', '#f97316', '#171717']  // Lime Green, Neon Orange, Charcoal
-        : ['#0d9488', '#475569', '#cbd5e1'], // Teal, Slate, Light Gray
-      borderWidth: isU35 ? 2 : 1,
-      borderColor: isU35 ? '#0c0c0c' : '#ffffff'
-    }]
-  };
-
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'bottom',
-        labels: {
-          color: isU35 ? '#ffffff' : '#475569',
-          font: {
-            family: 'Inter',
-            size: 10,
-            weight: '600'
-          },
-          padding: 10
-        }
-      },
-      tooltip: {
-        callbacks: {
-          label: function(context) {
-            return ` ${context.label}: ${context.raw}% des Gesamtvermögens`;
-          }
-        }
-      }
-    },
-    cutout: '65%'
-  };
 
   return (
     <section className="hero-section" id="hero" ref={containerRef}>
@@ -116,26 +70,74 @@ export default function Hero({ perspective }) {
         </div>
         
         <div className="hero-visual">
-          <div className="glass-card hero-stats-card">
-            <div class="card-header">
-              <span className="card-subtitle">Vermögensverteilung in Deutschland</span>
-              <h3>Die Vermögens-Asymmetrie</h3>
+          {/* Glassmorphic Social Media Campaign Widget Card */}
+          <div className="glass-card hero-social-card">
+            <div className="card-header-social">
+              <span className="card-subtitle-social">
+                {isU35 ? '🔥 MACH DRUCK' : '📢 KAMPAGNEN-NETZWERKE'}
+              </span>
+              <h3>
+                {isU35 ? 'Folge fairshare.club' : 'Die Initiative in den sozialen Medien'}
+              </h3>
             </div>
-            <div className="chart-container">
-              <Doughnut data={chartData} options={chartOptions} key={perspective} />
+            
+            <p className="social-card-desc">
+              {isU35
+                ? 'Wir mobilisieren die Generation Z. Sei dabei, teile unsere Fakten und entlarve die Mythen der Superreichen.'
+                : 'Folgen Sie unseren offiziellen Kanälen für regelmäßige Updates, wissenschaftliche Einblicke und Kampagnen-News.'
+              }
+            </p>
+            
+            <div className="hero-social-buttons">
+              <a 
+                href="https://www.tiktok.com/@fairshare.club" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hero-social-btn btn-tiktok-large"
+              >
+                <div className="btn-icon">
+                  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="24" width="24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a73.2,73.2,0,1,0,57.56,71.18V0h90.75a108.31,108.31,0,0,0,10.85,52.62,112.57,112.57,0,0,0,76.59,57.7V209.91Z" />
+                  </svg>
+                </div>
+                <div className="btn-label">
+                  <span className="btn-title">TikTok</span>
+                  <span className="btn-handle">@fairshare.club</span>
+                </div>
+              </a>
+              
+              <a 
+                href="https://www.instagram.com/fairshare.club" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hero-social-btn btn-instagram-large"
+              >
+                <div className="btn-icon">
+                  <svg stroke="currentColor" fill="none" strokeWidth="2.5" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <div className="btn-label">
+                  <span className="btn-title">Instagram</span>
+                  <span className="btn-handle">@fairshare.club</span>
+                </div>
+              </a>
             </div>
-            <div className="stats-summary-grid">
-              <div className="summary-item">
-                <div className="summary-val text-gradient">0,74</div>
-                <div className="summary-lbl">Gini-Koeffizient</div>
+
+            <div className="social-stats-bar border-top mt-4 pt-3">
+              <div className="social-stat-item">
+                <span className="stat-num text-gradient">100k+</span>
+                <span className="stat-lbl">Follower</span>
               </div>
-              <div className="summary-item">
-                <div className="summary-val">40%</div>
-                <div className="summary-lbl">hält das reichste 1%</div>
+              <div className="social-stat-item">
+                <span className="stat-num text-gradient">2.5M</span>
+                <span className="stat-lbl">Likes</span>
               </div>
-              <div className="summary-item">
-                <div className="summary-val">88%</div>
-                <div className="summary-lbl">Betriebsvermögen-Konzentration</div>
+              <div className="social-stat-item">
+                <span className="stat-num text-gradient">U35</span>
+                <span className="stat-lbl">Community</span>
               </div>
             </div>
           </div>

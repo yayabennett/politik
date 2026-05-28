@@ -6,6 +6,7 @@ import Budget from './components/Budget';
 import Calculator from './components/Calculator';
 import LawExplorer from './components/LawExplorer';
 import MythBuster from './components/MythBuster';
+import Team from './components/Team';
 import Petition from './components/Petition';
 import Footer from './components/Footer';
 
@@ -28,6 +29,7 @@ export default function App() {
         <Calculator />
         <LawExplorer />
         <MythBuster />
+        <Team />
         <Petition />
       </main>
 

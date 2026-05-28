@@ -15,6 +15,7 @@ export default function Header() {
             <li><a href="#calculator" className="nav-link">Rechner</a></li>
             <li><a href="#law" className="nav-link">Gesetz</a></li>
             <li><a href="#myths" className="nav-link">Faktencheck</a></li>
+            <li><a href="#team" className="nav-link">Team</a></li>
           </ul>
         </nav>
         

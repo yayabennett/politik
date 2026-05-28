@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Instagram } from 'lucide-react';
 
 export default function Petition({ perspective }) {
   const isU35 = perspective === 'u35';
@@ -70,6 +71,36 @@ export default function Petition({ perspective }) {
               <strong>🎉 Danke für deine Unterstützung!</strong> Gemeinsam machen wir Zukunftsinvestitionen möglich.
             </div>
           )}
+
+          {/* Social Media Integration Box */}
+          <div className="social-cta-box border-top mt-4 pt-3">
+            <span className="social-cta-badge">
+              {isU35 ? '🔥 Folge der Bewegung' : '📢 Offizielle Social-Media-Kanäle'}
+            </span>
+            <div className="social-buttons-grid mt-3">
+              <a 
+                href="https://www.tiktok.com/@fairshare.club" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="social-btn btn-tiktok"
+              >
+                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a73.2,73.2,0,1,0,57.56,71.18V0h90.75a108.31,108.31,0,0,0,10.85,52.62,112.57,112.57,0,0,0,76.59,57.7V209.91Z" />
+                </svg>
+                <span>@fairshare.club <small>auf TikTok</small></span>
+              </a>
+              <a 
+                href="https://www.instagram.com/fairshare.club" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="social-btn btn-instagram"
+              >
+                <Instagram size={16} />
+                <span>@fairshare.club <small>auf Instagram</small></span>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

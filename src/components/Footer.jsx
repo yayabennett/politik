@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="main-footer">
       <div className="container footer-container">
         <div className="footer-brand">
-          <h3><span class="logo-accent">ZI</span>AG</h3>
+          <h3><span className="logo-accent">ZI</span>AG</h3>
           <p>Eine Initiative für soziale Kohäsion, nachhaltige Infrastruktur und faire Zukunftsfinanzierung in der Bundesrepublik Deutschland.</p>
         </div>
         <div className="footer-links">
@@ -23,6 +23,13 @@ export default function Footer() {
               <li><a href="https://www.diw.de" target="_blank" rel="noopener noreferrer">DIW Vermögensstudie</a></li>
               <li><a href="https://www.bundesverfassungsgericht.de" target="_blank" rel="noopener noreferrer">Urteil 1995 (BVerfG)</a></li>
               <li><a href="https://www.bundesrechnungshof.de" target="_blank" rel="noopener noreferrer">Berichte Infrastruktur</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Social Media</h4>
+            <ul>
+              <li><a href="https://www.tiktok.com/@fairshare.club" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="https://www.instagram.com/fairshare.club" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             </ul>
           </div>
         </div>

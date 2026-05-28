@@ -1626,7 +1626,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .footer-links {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
@@ -1660,4 +1660,121 @@ input[type="range"]::-webkit-slider-thumb:hover {
     padding-top: 30px;
     font-size: 0.8rem;
     opacity: 0.5;
+}
+
+@media (max-width: 576px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* --- Social Media Integration --- */
+.header-socials {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-right: 8px;
+}
+
+.social-icon-link {
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-all);
+}
+
+.social-icon-link:hover {
+    color: var(--accent-color);
+    transform: scale(1.15);
+}
+
+.perspective-u35 .social-icon-link:hover {
+    filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+
+@media (max-width: 992px) {
+    .header-socials {
+        margin-right: 0;
+    }
+}
+
+/* Social CTA Box (Petition Section) */
+.social-cta-box {
+    text-align: center;
+}
+
+.social-cta-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-color);
+    background-color: var(--bg-accent-trans);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    padding: 6px 14px;
+    border-radius: var(--border-radius-lg);
+    display: inline-block;
+}
+
+.social-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 576px) {
+    .social-buttons-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: var(--border-radius-md);
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: var(--font-btn);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    background-color: var(--bg-primary);
+    color: var(--text-primary) !important;
+    box-shadow: var(--box-shadow-premium);
+    transition: var(--transition-all);
+    text-decoration: none;
+}
+
+.social-btn small {
+    font-weight: 400;
+    opacity: 0.8;
+    margin-left: 2px;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.btn-instagram:hover {
+    border-color: #e1306c;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285aeb 90%);
+    color: #ffffff !important;
+}
+
+.btn-tiktok:hover {
+    border-color: #ff0050;
+    background: #010101;
+    color: #ffffff !important;
+    text-shadow: -1px -1px 0 #00f2fe, 1px 1px 0 #ff0050;
+}
+
+.perspective-u35 .social-btn {
+    text-transform: uppercase;
 }

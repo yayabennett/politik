@@ -1,8 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 
-export default function LawExplorer({ perspective }) {
-  const isU35 = perspective === 'u35';
+export default function LawExplorer() {
   const [activeSection, setActiveSection] = useState('1');
   const commentaryRef = useRef(null);
 
@@ -13,11 +12,6 @@ export default function LawExplorer({ perspective }) {
         title: "Der gesetzliche Rahmen",
         text: "Das Vorblatt umreißt die doppelte Notwendigkeit: Der massive staatliche Investitionsstau hemmt das Wachstum, während extreme Vermögensungleichheit die soziale Stabilität gefährdet. Der Fairshare.club überwindet diese Krisen durch die verfassungskonforme Aktivierung von Höchstvermögen.",
         legal: "Die Zielsetzung entspricht dem verfassungsrechtlichen Sozialstaatsprinzip (Art. 20 Abs. 1 GG) und der im Grundgesetz verankerten Sozialpflichtigkeit des Eigentums (Art. 14 Abs. 2 GG)."
-      },
-      u35: {
-        title: "Problem erkannt, Fairshare gebannt!",
-        text: "Kein Geld für Schulen und Züge wegen der Schuldenbremse? Das ist eine Ausrede. Während das Land verfällt, stapeln sich Milliarden bei den obersten 0,5%. Der Fairshare.club löst beide Probleme auf einmal – klimagerecht und sozial ausgewogen.",
-        legal: "Verfassungskonform und zukunftsgerichtet. Artikel 14 des Grundgesetzes sagt klar: 'Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.'"
       }
     },
     '1': {
@@ -25,11 +19,6 @@ export default function LawExplorer({ perspective }) {
         title: "Zweckbindung garantiert",
         text: "Deutschland hat einen massiven Investitionsstau (Schulen, Bahnen, Brücken) bei gleichzeitig rekordverdächtiger Vermögensungleichheit. Der Fairshare.club schafft eine verfassungskonforme Abgabe, die zweckgebunden ist: Jeder eingezahlte Euro darf ausschließlich für die Sanierung und Modernisierung der Lebensgrundlagen aller ausgegeben werden.",
         legal: "Das Gesetz nutzt Art. 105 Abs. 2 GG (konkurrierende Gesetzgebungskraft für Bundesabgaben). Es ist als Bundesabgabe konzipiert, die zur Erfüllung nationaler Zukunftsaufgaben und zur Abwendung verfassungswidriger gesellschaftlicher Spaltungen zwingend geboten ist."
-      },
-      u35: {
-        title: "Geld für die Zukunft statt fauler Milliarden",
-        text: "Milliarden liegen unproduktiv auf Erbschaftskonten rum, während unsere Unis verrotten und der ÖPNV schlappmacht. Fairshare.club holt das Geld zurück in den Kreislauf: Zweckgebunden für modernste Schulen, schnelles Netz und sauberen Verkehr.",
-        legal: "Absolut rechtssicher nach Art. 105 GG. Keine verstaubte Altherren-Steuerpolitik, sondern ein modernes Werkzeug, um die Superreichen fair am System zu beteiligen."
       }
     },
     '2': {
@@ -37,11 +26,6 @@ export default function LawExplorer({ perspective }) {
         title: "Eindeutiger Geltungsbereich",
         text: "Erfasst werden ausschließlich natürliche Personen, die in Deutschland wohnen oder ihren gewöhnlichen Aufenthalt haben. Das weltwege Nettovermögen bildet die Bemessungsgrundlage, was Steueroasen-Tricks einen Riegel vorschiebt.",
         legal: "Das Wohnsitz- und Welteinkommensprinzip entspricht bewährten steuerrechtlichen Standards und schützt den deutschen Fiskus vor künstlichen Scheinkonstrukten im Ausland."
-      },
-      u35: {
-        title: "Steuerflucht? Riegel vor!",
-        text: "Egal ob dein Geld in New York, den Cayman Islands oder Frankfurt liegt – wenn du hier wohnst und extrem reich bist, bist du dabei. Keine Briefkastenfirmen-Tricks mehr.",
-        legal: "Dein weltweites Vermögen zählt. Das stoppt das klassische 'Mein Vermögen liegt auf den Bahamas'-Argument der Milliardäre."
       }
     },
     '3': {
@@ -49,11 +33,6 @@ export default function LawExplorer({ perspective }) {
         title: "Digitale & Echtzeit-Bewertung",
         text: "Durch das Zentrale Digitale Vermögensregister (ZDVR) und automatisierte Wertermittlungsmodelle (AVMs) wird die Bewertung von Immobilien und Firmenanteilen standardisiert. Dies heilt den historischen Verstoß gegen den Gleichheitssatz des BVerfG-Urteils von 1995.",
         legal: "Die Bewertung zum Verkehrswert ('gemeiner Wert') stellt sicher, dass alle Assetklassen (Immobilien, Aktien, Bargeld) verfassungskonform gleichbehandelt werden."
-      },
-      u35: {
-        title: "Voll digitalisiert statt Fax-Bürokratie",
-        text: "Keine veralteten Tabellenwerte mehr. Ein Zentralregister erfasst Assets digital. KI-gestützte Bewertungsverfahren (AVMs) ermitteln Marktpreise vollautomatisch. Schnell, transparent, unhackbar.",
-        legal: "Heilt das Urteil von 1995. Immobilien und Aktienpakete werden identisch bewertet. Keine Ausnahmen für Villenbesitzer mehr."
       }
     },
     '4': {
@@ -61,11 +40,6 @@ export default function LawExplorer({ perspective }) {
         title: "Die Mittelschichts-Garantie",
         text: "Freibeträge von 10 Millionen Euro für Einzelpersonen (20 Millionen für Ehepaare) stellen sicher, dass normales Wohneigentum, Ersparnisse und die private Altersvorsorge vollständig geschützt bleiben.",
         legal: "Die außergewöhnlich hohen Freibeträge garantieren den Schutz des 'Übermaßverbotes' und stellen sicher, dass ausschließlich das absolute Spitzensegment (ca. 0,5%) erfasst wird."
-      },
-      u35: {
-        title: "Dein Reihenhaus ist absolut safe!",
-        text: "10 Millionen Euro Freibetrag. Das heißt im Klartext: Normale Familien, Häuslebauer und Erben von normalem Besitz zahlen exakt 0 Euro. Die Fairshare-Abgabe trifft nur die oberste Vermögensliga.",
-        legal: "10 Mio. € privat und 20 Mio. € für Paare. Das schirmt 99,5% aller Bürger komplett ab. Die Fairshare-Abgabe ist eine reine Multimillionärs-Abgabe."
       }
     },
     '5': {
@@ -73,11 +47,6 @@ export default function LawExplorer({ perspective }) {
         title: "Mittelstandsschutz hat Priorität",
         text: "Arbeitsplätze und Innovationskraft deutscher Familienunternehmen werden durch einen Freibetrag von 25 Millionen Euro geschützt. Darüber hinaus gehende Betriebsvermögen werden im Rahmen einer Liquiditätsprüfung geschont.",
         legal: "Sichert die verfassungsrechtlich gebotene Erhaltung produktiver Betriebssubstanz und verhindert Liquiditätsabflüsse, die die Arbeitsplatzsicherheit gefährden könnten."
-      },
-      u35: {
-        title: "Arbeitsplätze & echte Betriebe geschützt",
-        text: "Der Bäckerladen um die Ecke, Handwerksbetriebe und normale Familienunternehmen zahlen GAR NICHTS. Die Verschonung bis 25 Millionen Euro sichert Eigenkapital und Arbeitsplätze.",
-        legal: "Reinvestierte Gewinne sind komplett abgabefrei. Nur wer privat Millionen entnimmt, wird oberhalb des Freibetrags erfasst. Extrem unternehmensfreundlich."
       }
     },
     '6': {
@@ -85,11 +54,6 @@ export default function LawExplorer({ perspective }) {
         title: "Moderner, progressiver Tarif",
         text: "Der Tarif steigt moderat an. Erst ab 100 Millionen Euro über dem Freibetrag erhöht sich der Satz von 1,0% auf 1,5%, und erst ab 500 Millionen auf 2,0%. Das ist ökonomisch verkraftbar.",
         legal: "Die Progression orientiert sich strikt am Leistungsfähigkeitsprinzip. Die Sätze sind so bemessen, dass sie aus den laufenden Erträgen der Vermögen gedeckt werden können."
-      },
-      u35: {
-        title: "Wer mehr hat, gibt mehr ab. Fair.",
-        text: "Ab 10 Mio. € zahlst du 1.0% auf den übersteigenden Teil. Wer über eine halbe Milliarde kontrolliert, ist mit 2.0% dabei. Für Milliardäre ein Rundungsfehler, für uns Schulen und Windparks.",
-        legal: "Ein progressiver Tarif, der den Superreichen nicht wehtut, aber dem Staat endlich die Mittel für die Transformation gibt."
       }
     },
     '7': {
@@ -97,11 +61,6 @@ export default function LawExplorer({ perspective }) {
         title: "Schutz bei Ertragsschwäche",
         text: "Die Kappungsgrenze von 60% stellt sicher, dass die Abgabe zusammen mit der Einkommensteuer niemals die Existenz bedroht. Bei Illiquidität (z.B. historischer Grundbesitz) wird die Abgabe zinslos gestundet.",
         legal: "Garantiert die verfassungsrechtlich geforderte 'Privatnützigkeit' des Eigentums und verhindert eine erdrosselnde Wirkung in ertragsschwachen Jahren."
-      },
-      u35: {
-        title: "Erdrosseln? Ausgeschlossen!",
-        text: "Niemand wird gezwungen, seine Kunstsammlung oder sein Land unter Wert zu verkaufen. Wenn in Krisenjahren das Einkommen einbricht, greift der Capping-Deckel oder es gibt zinslosen Aufschub.",
-        legal: "Die Kappungsgrenze schützt vor Substanzverzehr. Selbst der illiquideste Millionär bleibt vollkommen geschützt vor dem Ruin."
       }
     },
     '8': {
@@ -109,11 +68,6 @@ export default function LawExplorer({ perspective }) {
         title: "Effektiver Ausweichschutz",
         text: "Eine zehnjährige Nachhaftung bei Wegzug in Steueroasen unterbindet rein steuerlich motivierte Abwanderung. Vermögensverschiebungen an ausländische Treuhänder werden ignoriert.",
         legal: "Knüpft an die wirtschaftliche Substanz an und etabliert eine europarechtskonforme Missbrauchsschranke zur Sicherung des nationalen Steueraufkommens."
-      },
-      u35: {
-        title: "Monaco? Bringt nichts!",
-        text: "Netter Versuch, aber wer wegen der Fairshare-Abgabe seinen Wohnsitz verlegt, zahlt trotzdem noch 10 Jahre lang weiter die Abgabe auf sein inländisches Vermögen. Steuerflucht wird unattraktiv gemacht.",
-        legal: "Eine knallharte Wegzugsbeschränkung, die Scheinkonstrukte und Scheinauswanderungen ökonomisch völlig ins Leere laufen lässt."
       }
     },
     '9': {
@@ -121,11 +75,6 @@ export default function LawExplorer({ perspective }) {
         title: "Rechtssichere Übergangsfrist",
         text: "Das Inkrafttreten zum 1. Januar 2027 gewährt der Finanzverwaltung und den Abgabepflichtigen ausreichend Zeit, um die technischen Bewertungsverfahren vorzubereiten.",
         legal: "Die Frist verhindert eine unzulässige Rückwirkung und sichert den verfassungsrechtlich geboten Vertrauensschutz der Bürger."
-      },
-      u35: {
-        title: "Startschuss 2027",
-        text: "Am 1. Januar 2027 geht es offiziell los. Genug Zeit, um die Register scharfzuschalten und die Weichen für Deutschlands Zukunft neu zu stellen.",
-        legal: "Rechtssicheres Inkrafttreten ohne rückwirkende Belastung. Planbarkeit für alle Beteiligten."
       }
     },
     'begruendung': {
@@ -133,19 +82,14 @@ export default function LawExplorer({ perspective }) {
         title: "Heilung historischer Mängel",
         text: "Die Begründung heilt das Urteil des BVerfG von 1995. Damals wurde die Vermögensteuer verworfen, weil Immobilien ungleich bewertet wurden. Die Fairshare-Abgabe bewertet alles verkehrswertnah am Marktpreis.",
         legal: "Die Begründung untermauert die Gesetzgebungskompetenz des Bundes nach Art. 105 Abs. 2 GG. Sie beweist die Verhältnismäßigkeit und Gleichmäßigkeit der Abgabenerhebung."
-      },
-      u35: {
-        title: "Rechtlich komplett wasserdicht!",
-        text: "Früher gab es Ausnahmen für Immobilienbesitzer. Die Fairshare-Abgabe heilt das BVerfG-Urteil von 1995: Immobilien und Wertpapiere werden gleich bewertet. Keine Schlupflöcher mehr.",
-        legal: "Das Bundesverfassungsgericht verlangte Gleichbehandlung aller Vermögenswerte. Die Fairshare-Abgabe löst dies digital durch Echtzeit-Kataster-AVMs. Absolut sicher."
       }
     }
   };
 
   const currentCommentary = lawCommentary[activeSection] || lawCommentary['1'];
-  const activeContent = currentCommentary[perspective];
+  const activeContent = currentCommentary['stability'];
 
-  // GSAP slide & crossfade timeline when active section or perspective updates
+  // GSAP slide & crossfade timeline when active section updates
   useEffect(() => {
     if (typeof gsap !== 'undefined' && commentaryRef.current) {
       gsap.fromTo(commentaryRef.current, 
@@ -153,7 +97,7 @@ export default function LawExplorer({ perspective }) {
         { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
       );
     }
-  }, [activeSection, perspective]);
+  }, [activeSection]);
 
   const handleAccordionClick = (section) => {
     setActiveSection(activeSection === section ? '' : section);
@@ -164,16 +108,13 @@ export default function LawExplorer({ perspective }) {
       <div className="container">
         <div className="section-header text-center">
           <span className="badge">
-            {isU35 ? 'Der komplette Gesetzestext (ZIAG)' : 'Offizielles Dokument – Deutscher Bundestag'}
+            Offizielles Dokument – Deutscher Bundestag
           </span>
           <h2 className="section-title">
-            {isU35 ? 'Gesetzentwurf & Begründung' : 'Entwurf des Zukunftsinvestitions-Abgabegesetzes'}
+            Entwurf des Fairshare-Abgabegesetzes
           </h2>
           <p className="section-subtitle">
-            {isU35 
-              ? 'Das komplette Gesetz § 1-9 inklusive des amtlichen Vorblatts und aller Begründungen. 100% transparent.'
-              : 'Erkunden Sie das vollständige Dokument inklusive Vorblatt, Paragrafen und der Begründung des Bundesverfassungsgerichts.'
-            }
+            Erkunden Sie das vollständige Dokument inklusive Vorblatt, Paragrafen und der Begründung des Bundesverfassungsgerichts.
           </p>
         </div>
 
@@ -345,11 +286,11 @@ export default function LawExplorer({ perspective }) {
             <div className="pane-content" id="commentary-box" ref={commentaryRef}>
               <div className="commentary-item active">
                 <div className="bubble-section">
-                  <h5>🗣️ {isU35 ? 'Klartext-Übersetzung' : 'Übersetzung in Klartext'}</h5>
+                  <h5>🗣️ Übersetzung in Klartext</h5>
                   <p>{activeContent?.text}</p>
                 </div>
                 <div className="bubble-section">
-                  <h5>⚖️ {isU35 ? 'Warum das safe ist' : 'Begründung des Gesetzgebers'}</h5>
+                  <h5>⚖️ Begründung des Gesetzgebers</h5>
                   <p>{activeContent?.legal}</p>
                 </div>
               </div>

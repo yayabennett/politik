@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-export default function Petition({ perspective }) {
-  const isU35 = perspective === 'u35';
+export default function Petition() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [zip, setZip] = useState('');
@@ -9,7 +8,6 @@ export default function Petition({ perspective }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // In a real-world app, this would dispatch the payload to a backend API
     setSubmitted(true);
   };
 
@@ -18,13 +16,10 @@ export default function Petition({ perspective }) {
       <div className="container text-center">
         <div className="glass-card cta-card">
           <h2>
-            {isU35 ? 'Mach Druck im Bundestag!' : 'Unterstützen Sie die Zukunftsinvestition'}
+            Unterstützen Sie die Zukunftsinvestition
           </h2>
           <p className="cta-description">
-            {isU35 
-              ? 'Schreib deinen Abgeordneten auf Insta, teile unsere Grafiken und unterschreibe die digitale Petition. Lass uns den Lobbyisten zeigen, wer die Mehrheit hat.'
-              : 'Tragen Sie sich ein, um Teil der Bewegung zu werden. Wir leiten das Wählervotum direkt an die Bundestagsabgeordneten Ihres Wahlkreises weiter.'
-            }
+            Tragen Sie sich ein, um Teil der Bewegung zu werden. Wir leiten das Wählervotum direkt an die Bundestagsabgeordneten Ihres Wahlkreises weiter.
           </p>
           
           {!submitted && (
@@ -33,7 +28,7 @@ export default function Petition({ perspective }) {
                 <input 
                   type="text" 
                   id="cta-name" 
-                  placeholder={isU35 ? "Dein Name" : "Ihr Name"} 
+                  placeholder="Ihr Name" 
                   required 
                   aria-label="Vollständiger Name"
                   value={name}
@@ -42,7 +37,7 @@ export default function Petition({ perspective }) {
                 <input 
                   type="email" 
                   id="cta-email" 
-                  placeholder={isU35 ? "Deine E-Mail" : "Ihre E-Mail"} 
+                  placeholder="Ihre E-Mail" 
                   required 
                   aria-label="E-Mail-Adresse"
                   value={email}
@@ -60,21 +55,21 @@ export default function Petition({ perspective }) {
                 />
               </div>
               <button type="submit" className="btn btn-primary btn-large mt-3">
-                {isU35 ? 'Ich bin dabei – ZIAG JETZT!' : 'Petition jetzt mitzeichnen'}
+                Petition jetzt mitzeichnen
               </button>
             </form>
           )}
 
           {submitted && (
             <div className="form-feedback" id="petition-success">
-              <strong>🎉 Danke für deine Unterstützung!</strong> Gemeinsam machen wir Zukunftsinvestitionen möglich.
+              <strong>🎉 Danke für Ihre Unterstützung!</strong> Gemeinsam machen wir Zukunftsinvestitionen möglich.
             </div>
           )}
 
           {/* Social Media Integration Box */}
           <div className="social-cta-box border-top mt-4 pt-3">
             <span className="social-cta-badge">
-              {isU35 ? '🔥 Folge der Bewegung' : '📢 Offizielle Social-Media-Kanäle'}
+              📢 Offizielle Social-Media-Kanäle
             </span>
             <div className="social-buttons-grid mt-3">
               <a 

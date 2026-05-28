@@ -64,51 +64,6 @@
     --glow-color-2: rgba(59, 130, 246, 0.1);
 }
 
-/* --- PERSPECTIVE 2: GERECHTIGKEIT & ACTION (U35 Dark Mode) --- */
-.perspective-u35 {
-    /* Color Palette */
-    --bg-primary: #050505;
-    --bg-secondary: #0c0c0c;
-    --bg-accent-trans: rgba(22, 22, 22, 0.6);
-    
-    --card-bg: rgba(12, 12, 12, 0.85);
-    --card-border: rgba(132, 204, 22, 0.25);
-    
-    --text-primary: #ffffff;
-    --text-secondary: #a3a3a3;    /* Neutral 400 */
-    --text-muted: #737373;        /* Neutral 500 */
-    
-    --accent-color: #84cc16;      /* Brat Lime Green */
-    --accent-hover: #a3e635;      /* Brat Light Green */
-    --accent-glow: rgba(132, 204, 22, 0.35);
-    --accent-neon: #f97316;      /* Neon Orange */
-    
-    --lobby-color: #ff3333;
-    --reality-color: #84cc16;
-    
-    --gradient-text: linear-gradient(135deg, #ffffff 40%, #84cc16 100%);
-    --gradient-hero: linear-gradient(135deg, #050505 0%, #162c00 100%);
-    
-    /* Typography */
-    --font-heading: 'Syne', sans-serif;
-    --font-btn: 'Syne', sans-serif;
-    
-    /* Geometry */
-    --border-radius-lg: 4px;      /* Ultra-sharp streetwear geometry */
-    --border-radius-md: 2px;
-    --border-radius-sm: 0px;
-    --border-btn: 4px;
-    --border-style: solid;
-    --border-width: 2px;          /* Thicker borders for retro UI contrast */
-    
-    /* Dynamic BG Glows */
-    --glow-color-1: rgba(132, 204, 22, 0.15);
-    --glow-color-2: rgba(249, 115, 22, 0.15);
-    
-    /* Shadows */
-    --box-shadow-premium: 4px 4px 0px 0px rgba(132, 204, 22, 0.15);
-    --box-shadow-hover: 8px 8px 0px 0px rgba(132, 204, 22, 0.3);
-}
 
 /* --------------------------------------------------------------------------
    2. Reset & Global Styles
@@ -285,10 +240,6 @@ a:hover {
 .perspective-stability .btn-primary {
     color: #ffffff !important;
 }
-.perspective-u35 .btn-primary {
-    color: #050505 !important;
-    text-transform: uppercase;
-}
 
 .btn-primary:hover {
     background-color: var(--accent-hover);
@@ -386,10 +337,6 @@ a:hover {
     transition: var(--transition-all);
 }
 
-.perspective-u35 .main-header {
-    background-color: rgba(5, 5, 5, 0.85);
-    border-bottom: 2px solid var(--accent-color);
-}
 
 .header-container {
     display: flex;
@@ -441,77 +388,7 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* Perspective Toggle */
-.perspective-toggle-container {
-    display: flex;
-    align-items: center;
-    gap: clamp(6px, 1vw, 10px);
-}
 
-.toggle-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.toggle-label-stability {
-    color: var(--accent-color);
-    opacity: 1;
-}
-
-.toggle-label-brat {
-    color: var(--text-muted);
-    opacity: 0.6;
-}
-
-.perspective-switch-btn {
-    position: relative;
-    width: 50px;
-    height: 26px;
-    background-color: var(--bg-accent-trans);
-    border: 2px solid var(--text-muted);
-    border-radius: 9999px;
-    cursor: pointer;
-}
-
-.perspective-u35 .perspective-switch-btn {
-    border-color: var(--accent-color);
-}
-
-.switch-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 18px;
-    height: 18px;
-    background-color: var(--accent-color);
-    border-radius: 50%;
-    transition: var(--transition-all);
-}
-
-.perspective-u35 .switch-knob {
-    left: 26px;
-    background-color: var(--accent-color);
-}
-
-/* Adjust visibility based on active perspective style */
-.perspective-stability .toggle-label-stability {
-    opacity: 1;
-    color: var(--accent-color);
-}
-.perspective-stability .toggle-label-brat {
-    opacity: 0.5;
-    color: var(--text-muted);
-}
-
-.perspective-u35 .toggle-label-stability {
-    opacity: 0.5;
-    color: var(--text-muted);
-}
-.perspective-u35 .toggle-label-brat {
-    opacity: 1;
-    color: var(--accent-color);
-}
 
 @media (max-width: 1150px) {
     .nav-menu {
@@ -921,9 +798,6 @@ input[type="range"]::-webkit-slider-thumb {
     transition: transform 0.1s ease;
 }
 
-.perspective-u35 input[type="range"]::-webkit-slider-thumb {
-    border-radius: 0px;
-}
 
 input[type="range"]::-webkit-slider-thumb:hover {
     transform: scale(1.25);
@@ -1076,11 +950,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
     margin-bottom: 12px;
 }
 
-.perspective-u35 .tax-badge {
-    background-color: rgba(249, 115, 22, 0.1);
-    border: 2px solid var(--accent-neon);
-    color: var(--accent-neon);
-}
 
 .tax-value-wrapper {
     margin: 20px 0;
@@ -1449,11 +1318,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
     border-left: 4px solid var(--reality-color);
 }
 
-.perspective-u35 .reality-fact {
-    background-color: rgba(132, 204, 22, 0.04);
-    border-color: rgba(132, 204, 22, 0.25);
-    border-left: 4px solid var(--reality-color);
-}
 
 .reality-fact h5 {
     color: var(--reality-color);
@@ -1487,10 +1351,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
     transition: var(--transition-all);
 }
 
-.perspective-u35 .carousel-btn {
-    border-radius: 0px;
-}
-
 .carousel-btn:hover {
     background-color: var(--accent-color);
     color: var(--bg-primary);
@@ -1509,10 +1369,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
     background-color: var(--card-border);
     cursor: pointer;
     transition: var(--transition-all);
-}
-
-.perspective-u35 .indicator {
-    border-radius: 0px;
 }
 
 .indicator.active {
@@ -1601,10 +1457,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .main-footer h3, .main-footer h4 {
     color: var(--bg-primary);
-}
-
-.perspective-u35 .main-footer {
-    border-top: 4px solid var(--accent-color);
 }
 
 .footer-container {
@@ -1701,10 +1553,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
     transform: scale(1.15);
 }
 
-.perspective-u35 .social-icon-link:hover {
-    filter: drop-shadow(0 0 4px var(--accent-glow));
-}
-
 @media (max-width: 992px) {
     .header-socials {
         margin-right: 0;
@@ -1784,10 +1632,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
     background: #010101;
     color: #ffffff !important;
     text-shadow: -1px -1px 0 #00f2fe, 1px 1px 0 #ff0050;
-}
-
-.perspective-u35 .social-btn {
-    text-transform: uppercase;
 }
 
 /* --- Hero Social Media Campaign Widget Card --- */
@@ -1924,11 +1768,4 @@ input[type="range"]::-webkit-slider-thumb:hover {
     letter-spacing: 0.05em;
 }
 
-.perspective-u35 .hero-social-btn .btn-title {
-    text-transform: uppercase;
-}
-
-.perspective-u35 .hero-social-btn .btn-icon {
-    border-radius: 0px;
-}
 

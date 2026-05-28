@@ -1,8 +1,6 @@
 import React from 'react';
 
-export default function Header({ perspective, togglePerspective }) {
-  const isU35 = perspective === 'u35';
-
+export default function Header() {
   return (
     <header className="main-header">
       <div className="container header-container">
@@ -21,25 +19,6 @@ export default function Header({ perspective, togglePerspective }) {
         </nav>
         
         <div className="nav-actions">
-          {/* Mode Toggle */}
-          <div className="perspective-toggle-container">
-            <span className="toggle-label toggle-label-stability">
-              Stabilität & Zukunft
-            </span>
-            <button 
-              className="perspective-switch-btn" 
-              id="perspective-switch" 
-              aria-label="Perspektive wechseln" 
-              role="switch" 
-              aria-checked={perspective === 'u35'}
-              onClick={togglePerspective}
-            >
-              <span className="switch-knob"></span>
-            </button>
-            <span className="toggle-label toggle-label-brat">
-              Gerechtigkeit & Action
-            </span>
-          </div>
           <a href="#petition" className="btn btn-primary nav-cta">Mitzeichnen</a>
         </div>
       </div>

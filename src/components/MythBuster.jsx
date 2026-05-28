@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export default function MythBuster({ perspective }) {
-  const isU35 = perspective === 'u35';
+export default function MythBuster() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const myths = [
@@ -49,13 +48,10 @@ export default function MythBuster({ perspective }) {
       <div className="container">
         <div className="section-header text-center">
           <h2 className="section-title">
-            {isU35 ? 'Lobby-Mythen debunked.' : 'Fakten gegen Lobby-Mythen'}
+            Fakten gegen Lobby-Mythen
           </h2>
           <p className="section-subtitle">
-            {isU35 
-              ? 'Wir räumen auf mit dem Bullshit. Warum Kapitalflucht ein Märchen ist und der Mittelstand profitiert.'
-              : 'Wie die üblichen Abwehr-Argumente der Superreichen der wissenschaftlichen Realität widersprechen.'
-            }
+            Wie die üblichen Abwehr-Argumente der Superreichen der wissenschaftlichen Realität widersprechen.
           </p>
         </div>
 

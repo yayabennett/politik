@@ -31,9 +31,7 @@ function useAnimatedNumber(targetValue, duration = 400) {
   return currentVal;
 }
 
-export default function Calculator({ perspective }) {
-  const isU35 = perspective === 'u35';
-
+export default function Calculator() {
   // --- STATE ---
   const [privateWealth, setPrivateWealth] = useState(1000000);
   const [businessWealth, setBusinessWealth] = useState(0);
@@ -116,13 +114,10 @@ export default function Calculator({ perspective }) {
       <div className="container">
         <div className="section-header text-center">
           <h2 className="section-title">
-            {isU35 ? 'Check deine Abgabe' : 'Der interaktive Fairshare-Rechner'}
+            Der interaktive Fairshare-Rechner
           </h2>
           <p className="section-subtitle">
-            {isU35 
-              ? 'Bist du reich genug für Fairshare.club? Finde heraus, ob du zahlst (Spoileralarm: Wahrscheinlich nicht) und was dein Beitrag finanzieren könnte!'
-              : 'Berechnen Sie die geplante Abgabe und vergleichen Sie den Schutz Ihres Eigenheims.'
-            }
+            Berechnen Sie die geplante Abgabe und vergleichen Sie den Schutz Ihres Eigenheims.
           </p>
         </div>
         
@@ -249,21 +244,18 @@ export default function Calculator({ perspective }) {
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
                 <h4>
-                  {isU35 ? 'Safe: 0 € Abgabe.' : 'Sie zahlen keinen Cent Abgabe!'}
+                  Sie zahlen keinen Cent Abgabe!
                 </h4>
                 
                 <div className="exempt-explanation">
                   <p>
-                    {isU35 
-                      ? 'Dein Vermögen liegt unter den Freibeträgen. Nur wer mehr als 10 Millionen Euro besitzt, zahlt überhaupt einen Cent. Du gehörst zu den 99,5%, die geschont werden.'
-                      : 'Ihr Gesamtvermögen liegt unter dem persönlichen Freibetrag. Die Fairshare-Abgabe ist so konstruiert, dass sie ausschließlich die obersten 0,5 % der absoluten Höchstvermögen erfasst.'
-                    }
+                    Ihr Gesamtvermögen liegt unter dem persönlichen Freibetrag. Die Fairshare-Abgabe ist so konstruiert, dass sie ausschließlich die obersten 0,5 % der absoluten Höchstvermögen erfasst.
                   </p>
                 </div>
 
                 <div className="freibetrag-breakdown">
                   <h5>Deine Freibeiträge & Grenzen:</h5>
-                  <ul class="freibetrag-list">
+                  <ul className="freibetrag-list">
                     <li>Persönlicher Freibetrag: <strong>{formatCurrency(totalPrivateFreibetrag)} €</strong></li>
                     <li>Betriebsvermögens-Schutz: <strong>{formatCurrency(businessFreibetrag)} €</strong></li>
                     <li>Weltweites Vermögen: <span>{formatCurrency(totalWealth)} €</span></li>
@@ -279,7 +271,7 @@ export default function Calculator({ perspective }) {
                   <span>Beitragspflichtig</span>
                 </div>
                 <h4>
-                  {isU35 ? 'Dein Beitrag zur Zukunft' : 'Berechneter Jahresbeitrag'}
+                  Berechneter Jahresbeitrag
                 </h4>
                 
                 <div className="tax-value-wrapper">
@@ -309,7 +301,7 @@ export default function Calculator({ perspective }) {
                 {/* Impact Conversions */}
                 <div className="impact-conversions">
                   <h5>
-                    {isU35 ? 'Was die Gesellschaft mit deinem Beitrag macht:' : 'Gesellschaftlicher Mehrwert Ihres Beitrags:'}
+                    Gesellschaftlicher Mehrwert Ihres Beitrags:
                   </h5>
                   <div className="impact-grid">
                     <div className="impact-item">

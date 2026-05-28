@@ -2,9 +2,8 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-export default function Hero({ perspective }) {
+export default function Hero() {
   const containerRef = useRef(null);
-  const isU35 = perspective === 'u35';
 
   // GSAP Entrance Animations
   useGSAP(() => {
@@ -39,32 +38,29 @@ export default function Hero({ perspective }) {
           <div className="campaign-badge">
             <span className="badge-dot"></span>
             <span className="badge-text">
-              {isU35 ? 'Milliardäre zur Kasse bitten' : 'Strategiekonzept für Deutschland'}
+              Strategiekonzept für Deutschland
             </span>
           </div>
           
           <h1 className="hero-title">
             <span className="title-morph-1 title-line-1">
-              {isU35 ? 'EAT THE GAP:' : 'Höchstvermögen aktivieren.'}
+              Höchstvermögen aktivieren.
             </span>
             <span className="title-morph-2 title-line-2 text-gradient">
-              {isU35 ? 'FAIRSHARE JETZT!' : 'Zukunft investieren.'}
+              Zukunft investieren.
             </span>
           </h1>
           
           <p className="hero-description">
-            {isU35 
-              ? '40% des Vermögens liegen beim reichsten 1%. Die andere Hälfte hat nichts. Fairshare.club holt sich die Kohle für Schulen, Züge und Klimaschutz – direkt bei den obersten 0,5%. Null Prozent Risiko für die Mittelschicht.'
-              : 'Ein zukunftsweisender Gesetzentwurf zur Erhebung einer progressiven Abgabe auf Vermögen ab 10 Millionen Euro. 100% verfassungskonform, digitalisiert und zweckgebunden für Infrastruktur, Schulen und Klimaschutz.'
-            }
+            Ein zukunftsweisender Gesetzentwurf zur Erhebung einer progressiven Abgabe auf Vermögen ab 10 Millionen Euro. 100% verfassungskonform, digitalisiert und zweckgebunden für Infrastruktur, Schulen und Klimaschutz.
           </p>
           
           <div className="hero-buttons">
             <a href="#calculator" className="btn btn-primary hero-btn-main">
-              {isU35 ? 'Check dein Erbe / Vermögen' : 'Vermögens-Rechner starten'}
+              Vermögens-Rechner starten
             </a>
             <a href="#law" className="btn btn-secondary">
-              {isU35 ? 'Das Gesetz im Detail' : 'Gesetzentwurf lesen'}
+              Gesetzentwurf lesen
             </a>
           </div>
         </div>
@@ -74,18 +70,15 @@ export default function Hero({ perspective }) {
           <div className="glass-card hero-social-card">
             <div className="card-header-social">
               <span className="card-subtitle-social">
-                {isU35 ? '🔥 MACH DRUCK' : '📢 KAMPAGNEN-NETZWERKE'}
+                📢 KAMPAGNEN-NETZWERKE
               </span>
               <h3>
-                {isU35 ? 'Folge fairshare.club' : 'Die Initiative in den sozialen Medien'}
+                Die Initiative in den sozialen Medien
               </h3>
             </div>
             
             <p className="social-card-desc">
-              {isU35
-                ? 'Wir mobilisieren die Generation Z. Sei dabei, teile unsere Fakten und entlarve die Mythen der Superreichen.'
-                : 'Folgen Sie unseren offiziellen Kanälen für regelmäßige Updates, wissenschaftliche Einblicke und Kampagnen-News.'
-              }
+              Folgen Sie unseren offiziellen Kanälen für regelmäßige Updates, wissenschaftliche Einblicke und Kampagnen-News.
             </p>
             
             <div className="hero-social-buttons">

@@ -11,24 +11,24 @@ export default function LawExplorer({ perspective }) {
     'vorblatt': {
       stability: {
         title: "Der gesetzliche Rahmen",
-        text: "Das Vorblatt umreißt die doppelte Notwendigkeit: Der massive staatliche Investitionsstau hemmt das Wachstum, während extreme Vermögensungleichheit die soziale Stabilität gefährdet. Das ZIAG überwindet diese Krisen durch die verfassungskonforme Aktivierung von Höchstvermögen.",
+        text: "Das Vorblatt umreißt die doppelte Notwendigkeit: Der massive staatliche Investitionsstau hemmt das Wachstum, während extreme Vermögensungleichheit die soziale Stabilität gefährdet. Der Fairshare.club überwindet diese Krisen durch die verfassungskonforme Aktivierung von Höchstvermögen.",
         legal: "Die Zielsetzung entspricht dem verfassungsrechtlichen Sozialstaatsprinzip (Art. 20 Abs. 1 GG) und der im Grundgesetz verankerten Sozialpflichtigkeit des Eigentums (Art. 14 Abs. 2 GG)."
       },
       u35: {
-        title: "Problem erkannt, ZIAG gebannt!",
-        text: "Kein Geld für Schulen und Züge wegen der Schuldenbremse? Das ist eine Ausrede. Während das Land verfällt, stapeln sich Milliarden bei den obersten 0,5%. Das ZIAG löst beide Probleme auf einmal – klimagerecht und sozial ausgewogen.",
+        title: "Problem erkannt, Fairshare gebannt!",
+        text: "Kein Geld für Schulen und Züge wegen der Schuldenbremse? Das ist eine Ausrede. Während das Land verfällt, stapeln sich Milliarden bei den obersten 0,5%. Der Fairshare.club löst beide Probleme auf einmal – klimagerecht und sozial ausgewogen.",
         legal: "Verfassungskonform und zukunftsgerichtet. Artikel 14 des Grundgesetzes sagt klar: 'Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.'"
       }
     },
     '1': {
       stability: {
         title: "Zweckbindung garantiert",
-        text: "Deutschland hat einen massiven Investitionsstau (Schulen, Bahnen, Brücken) bei gleichzeitig rekordverdächtiger Vermögensungleichheit. Das ZIAG schafft eine verfassungskonforme Abgabe, die zweckgebunden ist: Jeder eingezahlte Euro darf ausschließlich für die Sanierung und Modernisierung der Lebensgrundlagen aller ausgegeben werden.",
-        legal: "Das ZIAG nutzt Art. 105 Abs. 2 GG (konkurrierende Gesetzgebungskraft für Bundesabgaben). Es ist als Bundesabgabe konzipiert, die zur Erfüllung nationaler Zukunftsaufgaben und zur Abwendung verfassungswidriger gesellschaftlicher Spaltungen zwingend geboten ist."
+        text: "Deutschland hat einen massiven Investitionsstau (Schulen, Bahnen, Brücken) bei gleichzeitig rekordverdächtiger Vermögensungleichheit. Der Fairshare.club schafft eine verfassungskonforme Abgabe, die zweckgebunden ist: Jeder eingezahlte Euro darf ausschließlich für die Sanierung und Modernisierung der Lebensgrundlagen aller ausgegeben werden.",
+        legal: "Das Gesetz nutzt Art. 105 Abs. 2 GG (konkurrierende Gesetzgebungskraft für Bundesabgaben). Es ist als Bundesabgabe konzipiert, die zur Erfüllung nationaler Zukunftsaufgaben und zur Abwendung verfassungswidriger gesellschaftlicher Spaltungen zwingend geboten ist."
       },
       u35: {
         title: "Geld für die Zukunft statt fauler Milliarden",
-        text: "Milliarden liegen unproduktiv auf Erbschaftskonten rum, während unsere Unis verrotten und der ÖPNV schlappmacht. ZIAG holt das Geld zurück in den Kreislauf: Zweckgebunden für modernste Schulen, schnelles Netz und sauberen Verkehr.",
+        text: "Milliarden liegen unproduktiv auf Erbschaftskonten rum, während unsere Unis verrotten und der ÖPNV schlappmacht. Fairshare.club holt das Geld zurück in den Kreislauf: Zweckgebunden für modernste Schulen, schnelles Netz und sauberen Verkehr.",
         legal: "Absolut rechtssicher nach Art. 105 GG. Keine verstaubte Altherren-Steuerpolitik, sondern ein modernes Werkzeug, um die Superreichen fair am System zu beteiligen."
       }
     },
@@ -64,8 +64,8 @@ export default function LawExplorer({ perspective }) {
       },
       u35: {
         title: "Dein Reihenhaus ist absolut safe!",
-        text: "10 Millionen Euro Freibetrag. Das heißt im Klartext: Normale Familien, Häuslebauer und Erben von normalem Besitz zahlen exakt 0 Euro. Das ZIAG trifft nur die oberste Vermögensliga.",
-        legal: "10 Mio. € privat und 20 Mio. € für Paare. Das schirmt 99,5% aller Bürger komplett ab. Das ZIAG ist eine reine Multimillionärs-Abgabe."
+        text: "10 Millionen Euro Freibetrag. Das heißt im Klartext: Normale Familien, Häuslebauer und Erben von normalem Besitz zahlen exakt 0 Euro. Die Fairshare-Abgabe trifft nur die oberste Vermögensliga.",
+        legal: "10 Mio. € privat und 20 Mio. € für Paare. Das schirmt 99,5% aller Bürger komplett ab. Die Fairshare-Abgabe ist eine reine Multimillionärs-Abgabe."
       }
     },
     '5': {
@@ -112,7 +112,7 @@ export default function LawExplorer({ perspective }) {
       },
       u35: {
         title: "Monaco? Bringt nichts!",
-        text: "Netter Versuch, aber wer wegen des ZIAG seinen Wohnsitz verlegt, zahlt trotzdem noch 10 Jahre lang weiter ZIAG auf sein inländisches Vermögen. Steuerflucht wird unattraktiv gemacht.",
+        text: "Netter Versuch, aber wer wegen der Fairshare-Abgabe seinen Wohnsitz verlegt, zahlt trotzdem noch 10 Jahre lang weiter die Abgabe auf sein inländisches Vermögen. Steuerflucht wird unattraktiv gemacht.",
         legal: "Eine knallharte Wegzugsbeschränkung, die Scheinkonstrukte und Scheinauswanderungen ökonomisch völlig ins Leere laufen lässt."
       }
     },
@@ -124,20 +124,20 @@ export default function LawExplorer({ perspective }) {
       },
       u35: {
         title: "Startschuss 2027",
-        text: "Am 1. Januar 2027 geht es offiziell los. Genug Zeit, um die KI-Register scharfzuschalten und die Weichen für Deutschlands Zukunft neu zu stellen.",
+        text: "Am 1. Januar 2027 geht es offiziell los. Genug Zeit, um die Register scharfzuschalten und die Weichen für Deutschlands Zukunft neu zu stellen.",
         legal: "Rechtssicheres Inkrafttreten ohne rückwirkende Belastung. Planbarkeit für alle Beteiligten."
       }
     },
     'begruendung': {
       stability: {
         title: "Heilung historischer Mängel",
-        text: "Die Begründung heilt das Urteil des BVerfG von 1995. Damals wurde die Vermögensteuer verworfen, weil Immobilien ungleich bewertet wurden. Das ZIAG bewertet alles verkehrswertnah am Marktpreis.",
+        text: "Die Begründung heilt das Urteil des BVerfG von 1995. Damals wurde die Vermögensteuer verworfen, weil Immobilien ungleich bewertet wurden. Die Fairshare-Abgabe bewertet alles verkehrswertnah am Marktpreis.",
         legal: "Die Begründung untermauert die Gesetzgebungskompetenz des Bundes nach Art. 105 Abs. 2 GG. Sie beweist die Verhältnismäßigkeit und Gleichmäßigkeit der Abgabenerhebung."
       },
       u35: {
         title: "Rechtlich komplett wasserdicht!",
-        text: "Früher gab es Ausnahmen für Immobilienbesitzer. Das ZIAG heilt das BVerfG-Urteil von 1995: Immobilien und Wertpapiere werden gleich bewertet. Keine Schlupflöcher mehr.",
-        legal: "Das Bundesverfassungsgericht verlangte Gleichbehandlung aller Vermögenswerte. Das ZIAG löst dies digital durch Echtzeit-Kataster-AVMs. Absolut sicher."
+        text: "Früher gab es Ausnahmen für Immobilienbesitzer. Die Fairshare-Abgabe heilt das BVerfG-Urteil von 1995: Immobilien und Wertpapiere werden gleich bewertet. Keine Schlupflöcher mehr.",
+        legal: "Das Bundesverfassungsgericht verlangte Gleichbehandlung aller Vermögenswerte. Die Fairshare-Abgabe löst dies digital durch Echtzeit-Kataster-AVMs. Absolut sicher."
       }
     }
   };

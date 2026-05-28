@@ -6,8 +6,8 @@ export default function Header({ perspective, togglePerspective }) {
   return (
     <header className="main-header">
       <div className="container header-container">
-        <a href="#" className="logo" id="logo-ziag">
-          <span className="logo-accent">ZI</span>AG
+        <a href="#" className="logo" id="logo-fairshare">
+          <span className="logo-accent">Fairshare</span>.club
         </a>
         
         <nav className="nav-menu" aria-label="Hauptnavigation">

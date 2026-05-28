@@ -48,13 +48,13 @@ export default function Hero({ perspective }) {
               {isU35 ? 'EAT THE GAP:' : 'Höchstvermögen aktivieren.'}
             </span>
             <span className="title-morph-2 title-line-2 text-gradient">
-              {isU35 ? 'ZIAG JETZT!' : 'Zukunft investieren.'}
+              {isU35 ? 'FAIRSHARE JETZT!' : 'Zukunft investieren.'}
             </span>
           </h1>
           
           <p className="hero-description">
             {isU35 
-              ? '40% des Vermögens liegen beim reichsten 1%. Die andere Hälfte hat nichts. ZIAG holt sich die Kohle für Schulen, Züge und Klimaschutz – direkt bei den obersten 0,5%. Null Prozent Risiko für die Mittelschicht.'
+              ? '40% des Vermögens liegen beim reichsten 1%. Die andere Hälfte hat nichts. Fairshare.club holt sich die Kohle für Schulen, Züge und Klimaschutz – direkt bei den obersten 0,5%. Null Prozent Risiko für die Mittelschicht.'
               : 'Ein zukunftsweisender Gesetzentwurf zur Erhebung einer progressiven Abgabe auf Vermögen ab 10 Millionen Euro. 100% verfassungskonform, digitalisiert und zweckgebunden für Infrastruktur, Schulen und Klimaschutz.'
             }
           </p>
@@ -124,21 +124,6 @@ export default function Hero({ perspective }) {
                   <span className="btn-handle">@fairshare.club</span>
                 </div>
               </a>
-            </div>
-
-            <div className="social-stats-bar border-top mt-4 pt-3">
-              <div className="social-stat-item">
-                <span className="stat-num text-gradient">100k+</span>
-                <span className="stat-lbl">Follower</span>
-              </div>
-              <div className="social-stat-item">
-                <span className="stat-num text-gradient">2.5M</span>
-                <span className="stat-lbl">Likes</span>
-              </div>
-              <div className="social-stat-item">
-                <span className="stat-num text-gradient">U35</span>
-                <span className="stat-lbl">Community</span>
-              </div>
             </div>
           </div>
         </div>

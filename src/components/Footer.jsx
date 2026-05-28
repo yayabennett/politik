@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="main-footer">
       <div className="container footer-container">
         <div className="footer-brand">
-          <h3><span className="logo-accent">ZI</span>AG</h3>
+          <h3><span className="logo-accent">Fairshare</span>.club</h3>
           <p>Eine Initiative für soziale Kohäsion, nachhaltige Infrastruktur und faire Zukunftsfinanzierung in der Bundesrepublik Deutschland.</p>
         </div>
         <div className="footer-links">
@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom text-center">
-        <p>&copy; 2026 Initiative ZIAG. Alle Rechte vorbehalten. Gestaltet für eine gerechte und moderne Zukunft.</p>
+        <p>&copy; 2026 Fairshare.club. Alle Rechte vorbehalten. Gestaltet für eine gerechte und moderne Zukunft.</p>
       </div>
     </footer>
   );

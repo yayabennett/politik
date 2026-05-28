@@ -116,11 +116,11 @@ export default function Calculator({ perspective }) {
       <div className="container">
         <div className="section-header text-center">
           <h2 className="section-title">
-            {isU35 ? 'Check deine Abgabe' : 'Der interaktive ZIAG-Rechner'}
+            {isU35 ? 'Check deine Abgabe' : 'Der interaktive Fairshare-Rechner'}
           </h2>
           <p className="section-subtitle">
             {isU35 
-              ? 'Bist du reich genug fürs ZIAG? Finde heraus, ob du zahlst (Spoileralarm: Wahrscheinlich nicht) und was dein Beitrag finanzieren könnte!'
+              ? 'Bist du reich genug für Fairshare.club? Finde heraus, ob du zahlst (Spoileralarm: Wahrscheinlich nicht) und was dein Beitrag finanzieren könnte!'
               : 'Berechnen Sie die geplante Abgabe und vergleichen Sie den Schutz Ihres Eigenheims.'
             }
           </p>
@@ -249,14 +249,14 @@ export default function Calculator({ perspective }) {
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
                 <h4>
-                  {isU35 ? 'Safe: 0 € Abgabe.' : 'Sie zahlen keinen Cent ZIAG!'}
+                  {isU35 ? 'Safe: 0 € Abgabe.' : 'Sie zahlen keinen Cent Abgabe!'}
                 </h4>
                 
                 <div className="exempt-explanation">
                   <p>
                     {isU35 
                       ? 'Dein Vermögen liegt unter den Freibeträgen. Nur wer mehr als 10 Millionen Euro besitzt, zahlt überhaupt einen Cent. Du gehörst zu den 99,5%, die geschont werden.'
-                      : 'Ihr Gesamtvermögen liegt unter dem persönlichen Freibetrag. Das ZIAG ist so konstruiert, dass es ausschließlich die obersten 0,5 % der absoluten Höchstvermögen erfasst.'
+                      : 'Ihr Gesamtvermögen liegt unter dem persönlichen Freibetrag. Die Fairshare-Abgabe ist so konstruiert, dass sie ausschließlich die obersten 0,5 % der absoluten Höchstvermögen erfasst.'
                     }
                   </p>
                 </div>
@@ -296,13 +296,13 @@ export default function Calculator({ perspective }) {
 
                 {isCapped && (
                   <div className="capping-alert">
-                    <strong>⚠️ Belastungsobergrenze greift!</strong> Die Abgabe wurde auf 60% Ihres Einkommens gekappt (§ 7 ZIAG). Sie sparen dadurch {formatCurrency(calculatedTax - finalTax)} €.
+                    <strong>⚠️ Belastungsobergrenze greift!</strong> Die Abgabe wurde auf 60% Ihres Einkommens gekappt (§ 7 des Gesetzes). Sie sparen dadurch {formatCurrency(calculatedTax - finalTax)} €.
                   </div>
                 )}
 
                 {!isCapped && stundungPossible && (
                   <div className="capping-alert">
-                    <strong>ℹ️ Zinslose Stundung möglich!</strong> Da Ihr Einkommen unter dem Grundfreibetrag liegt, kann die Abgabe gestundet werden (§ 7 ZIAG).
+                    <strong>ℹ️ Zinslose Stundung möglich!</strong> Da Ihr Einkommen unter dem Grundfreibetrag liegt, kann die Abgabe gestundet werden (§ 7 des Gesetzes).
                   </div>
                 )}
 

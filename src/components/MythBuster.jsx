@@ -75,7 +75,7 @@ export default function MythBuster({ perspective }) {
                       <p>{myth.lobby}</p>
                     </div>
                     <div className="comp-box reality-fact">
-                      <h5>Die ZIAG-Realität</h5>
+                      <h5>Die Fairshare-Realität</h5>
                       <p>
                         <strong>{myth.reality.split(':')[0]}:</strong>
                         {myth.reality.split(':')[1]}

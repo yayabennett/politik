@@ -75,12 +75,12 @@ export default function Budget({ perspective }) {
             {isU35 ? 'Wohin fließen die Milliarden?' : 'Bundeshaushalt & Sondervermögen'}
           </span>
           <h2 className="section-title">
-            {isU35 ? 'Deine Steuern in Action: Der Haushaltsplan' : 'Der ZIAG-Zukunftsfonds – Zweckgebundene Mittelverwendung'}
+            {isU35 ? 'Deine Steuern in Action: Der Haushaltsplan' : 'Der Fairshare-Zukunftsfonds – Zweckgebundene Mittelverwendung'}
           </h2>
           <p className="section-subtitle">
             {isU35 
-              ? 'Kein Versickern in schwarzen Haushaltslöchern: 100% der ZIAG-Milliarden sind gesetzlich für Bildung, Klima und Schiene reserviert. Hier ist der Beweis.'
-              : 'Erfahren Sie exakt, wie das jährliche ZIAG-Aufkommen von 35 bis 42 Milliarden Euro zweckgebunden investiert wird.'
+              ? 'Kein Versickern in schwarzen Haushaltslöchern: 100% der Fairshare-Milliarden sind gesetzlich für Bildung, Klima und Schiene reserviert. Hier ist der Beweis.'
+              : 'Erfahren Sie exakt, wie das jährliche Fairshare-Aufkommen von 35 bis 42 Milliarden Euro zweckgebunden investiert wird.'
             }
           </p>
         </div>
@@ -163,7 +163,7 @@ export default function Budget({ perspective }) {
         {/* Visual Roadmap Timeline */}
         <div className="timeline-container mt-4">
           <h3 className="text-center text-gradient mb-3">
-            {isU35 ? 'Der ZIAG Launch-Fahrplan' : 'Der Weg zur Einführung des ZIAG'}
+            {isU35 ? 'Der Fairshare Launch-Fahrplan' : 'Der Weg zur Einführung von Fairshare.club'}
           </h3>
           <div className="timeline">
             <div className="timeline-step">
@@ -203,7 +203,7 @@ export default function Budget({ perspective }) {
                 <p className="text-muted">
                   {isU35 
                     ? 'Das Gesetz greift offiziell. Erste Berechnungen und Abbuchungen werden abgewickelt.'
-                    : 'Das ZIAG tritt offiziell in Kraft (§ 9). Erste digitale Meldungen und Bewertungen laufen.'
+                    : 'Das Gesetz tritt offiziell in Kraft (§ 9). Erste digitale Meldungen und Bewertungen laufen.'
                   }
                 </p>
               </div>

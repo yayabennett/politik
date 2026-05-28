@@ -2155,4 +2155,34 @@ input[type="range"]::-webkit-slider-thumb:hover {
                 0 0 0 1px rgba(16, 185, 129, 0.08);
 }
 
+/* 15. Calculator Presets Styling */
+.calculator-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    margin-top: 10px;
+}
+
+.preset-btn {
+    background-color: var(--bg-primary);
+    border: var(--border-width) var(--border-style) var(--card-border);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-all);
+    font-family: var(--font-btn);
+}
+
+.preset-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background-color: var(--bg-secondary);
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.05);
+}
+
 

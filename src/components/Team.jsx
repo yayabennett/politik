@@ -26,7 +26,7 @@ export default function Team() {
           <div className="leader-grid">
             <div className="leader-avatar-column">
               <div className="leader-avatar">
-                <img src="/team/bennett.png" alt="Bennett" className="avatar-img" />
+                <img src="/team/bennett.webp" alt="Bennett" className="avatar-img" />
                 <div className="avatar-glow"></div>
               </div>
               <div className="leader-title-box text-center">
@@ -74,7 +74,7 @@ export default function Team() {
             </div>
             <div className="team-avatar-container">
               <div className="team-avatar">
-                <img src="/team/maxi.png" alt="Maxi" className="avatar-img" />
+                <img src="/team/maxi.webp" alt="Maxi" className="avatar-img" />
               </div>
               <span className="team-icon-badge">
                 <Compass size={14} />
@@ -98,7 +98,7 @@ export default function Team() {
           <div className="glass-card team-card">
             <div className="team-avatar-container">
               <div className="team-avatar">
-                <img src="/team/jakob.png" alt="Jakob" className="avatar-img" />
+                <img src="/team/jakob.webp" alt="Jakob" className="avatar-img" />
               </div>
               <span className="team-icon-badge">
                 <Briefcase size={14} />
@@ -122,7 +122,7 @@ export default function Team() {
           <div className="glass-card team-card">
             <div className="team-avatar-container">
               <div className="team-avatar">
-                <img src="/team/rio.png" alt="Rio" className="avatar-img" />
+                <img src="/team/rio.webp" alt="Rio" className="avatar-img" />
               </div>
               <span className="team-icon-badge">
                 <GraduationCap size={14} />

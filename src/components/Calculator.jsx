@@ -132,6 +132,12 @@ export default function Calculator() {
               <div className="range-value-display">
                 <span>{formatCurrency(privateWealth)}</span> €
               </div>
+              <div className="calculator-presets">
+                <button type="button" className="preset-btn" onClick={() => { setPrivateWealth(1200000); setBusinessWealth(0); setIsMarried(false); setNumChildren(0); setIncome(65000); }}>Standardbürger (1,2 Mio. €)</button>
+                <button type="button" className="preset-btn" onClick={() => { setPrivateWealth(12000000); setBusinessWealth(0); setIsMarried(false); setNumChildren(0); setIncome(180000); }}>Moderner Millionär (12 Mio. €)</button>
+                <button type="button" className="preset-btn" onClick={() => { setPrivateWealth(35000000); setBusinessWealth(20000000); setIsMarried(true); setNumChildren(2); setIncome(480000); }}>Unternehmer-Familie (55 Mio. €)</button>
+                <button type="button" className="preset-btn" onClick={() => { setPrivateWealth(120000000); setBusinessWealth(60000000); setIsMarried(true); setNumChildren(3); setIncome(1200000); }}>Höchstvermögen (180 Mio. €)</button>
+              </div>
               <input 
                 type="range" 
                 id="input-private-wealth" 
